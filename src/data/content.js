@@ -5,7 +5,7 @@
 export const ventures = [
   {
     id: "yieldport",
-    tone: "ink",
+    tone: "turmeric",
     name: "Yieldport",
     role: "Founder",
     category: "Import & Export",
@@ -39,7 +39,7 @@ export const ventures = [
   },
   {
     id: "pipursuit",
-    tone: "paper",
+    tone: "cumin",
     name: "Pi Pursuit",
     role: "Co-founder & Chief Strategist",
     category: "EdTech",

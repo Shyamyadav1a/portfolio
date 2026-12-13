@@ -2,7 +2,7 @@ import { links, intents } from "../data/content";
 
 export default function Contact() {
   return (
-    <section id="contact" className="block contact" data-tone="red" data-label="Contact" data-note="I reply to every serious message" data-nav="contact">
+    <section id="contact" className="block contact" data-tone="turmeric" data-label="Contact" data-note="I reply to every serious message" data-nav="contact">
       <div>
         <h2 className="contact-title" data-reveal>Got a problem worth solving?</h2>
         <p className="contact-sub" data-reveal>

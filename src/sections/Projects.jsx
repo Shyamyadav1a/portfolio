@@ -7,7 +7,7 @@ export default function Projects() {
   const shown = filter === "All" ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <section id="work" className="block work" data-tone="mist" data-label="Work" data-note="Things I've built" data-nav="work">
+    <section id="work" className="block work" data-tone="rice" data-label="Work" data-note="Things I've built" data-nav="work">
       <div>
         <div className="work-head">
           <h2 className="h-section" data-reveal>Things I've built.</h2>

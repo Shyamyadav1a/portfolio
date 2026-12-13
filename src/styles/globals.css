@@ -13,7 +13,15 @@
   --mist: #f0f0f0;
   --snow: #f7f7f7;
   --line: #e6e6e6;
-  --red: #a8261c;
+  --red: #a8261c; /* chilli */
+
+  /* Yieldport spice colours */
+  --turmeric: #e2a11b;
+  --chilli: #a8261c;
+  --cumin: #7a5c33;
+  --rice: #efe9da;
+  --wheat: #d4a95e;
+  --pulses: #ddbf8e;
 
   --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -247,6 +255,32 @@ main:focus {
   --rail-bg: var(--red);
 }
 
+.tone-turmeric {
+  --rail-bg: var(--turmeric);
+  --rail-fg: var(--ink);
+  --rail-muted: #2b2b2b;
+  --rail-rule: rgba(0, 0, 0, 0.25);
+}
+
+.tone-cumin {
+  --rail-bg: var(--cumin);
+  --rail-fg: var(--paper);
+  --rail-muted: var(--rice);
+  --rail-rule: rgba(255, 255, 255, 0.3);
+}
+
+.tone-wheat,
+.tone-pulses,
+.tone-rice {
+  --rail-fg: var(--ink);
+  --rail-muted: #2b2b2b;
+  --rail-rule: rgba(0, 0, 0, 0.2);
+}
+
+.tone-wheat { --rail-bg: var(--wheat); }
+.tone-pulses { --rail-bg: var(--pulses); }
+.tone-rice { --rail-bg: var(--rice); --rail-muted: var(--graphite); }
+
 .tone-paper,
 .tone-mist {
   --rail-bg: var(--mist);
@@ -466,7 +500,7 @@ main:focus {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   margin-top: 40px;
-  border-top: 2px solid var(--ink);
+  border-top: 4px solid var(--turmeric);
 }
 
 .figures > div {
@@ -513,6 +547,8 @@ main:focus {
 .card-ink { background: var(--ink); color: var(--paper); }
 .card-red { background: var(--red); color: var(--paper); }
 .card-paper { background: var(--mist); color: var(--ink); }
+.card-turmeric { background: var(--turmeric); color: var(--ink); }
+.card-cumin { background: var(--cumin); color: var(--paper); }
 
 .venture-meta {
   display: flex;
@@ -639,7 +675,7 @@ main:focus {
   top: 10px;
   bottom: 10px;
   width: 2px;
-  background: var(--line);
+  background: var(--pulses);
 }
 
 .timeline li {
@@ -888,7 +924,7 @@ main:focus {
 .tags li {
   padding: 4px 12px;
   border-radius: 999px;
-  background: var(--mist);
+  background: var(--rice);
   font-size: var(--t-sm);
   font-weight: 600;
 }
@@ -951,8 +987,8 @@ main:focus {
 /* ---------- contact ---------- */
 
 .contact {
-  background: var(--red);
-  color: var(--paper);
+  background: var(--turmeric);
+  color: var(--ink);
 }
 
 .contact-title {
@@ -983,12 +1019,12 @@ main:focus {
 }
 
 .contact-email:hover {
-  text-decoration-color: var(--ink);
+  text-decoration-color: var(--chilli);
 }
 
 .contact .contact-email:focus-visible,
 .contact .intent:focus-visible {
-  outline-color: var(--paper);
+  outline-color: var(--ink);
 }
 
 .intents {
@@ -1004,15 +1040,15 @@ main:focus {
   height: 100%;
   padding: 24px;
   border-radius: 16px;
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border: 1.5px solid rgba(0, 0, 0, 0.35);
   text-decoration: none;
   transition: background-color 0.25s, color 0.25s, border-color 0.25s;
 }
 
 .intent:hover {
-  background: var(--paper);
-  border-color: var(--paper);
-  color: var(--ink);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
 }
 
 .intent-label {
@@ -1028,12 +1064,29 @@ main:focus {
 
 /* ---------- footer ---------- */
 
+.spice-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+}
+
+.spice-strip span:nth-child(1) { background: var(--turmeric); }
+.spice-strip span:nth-child(2) { background: var(--chilli); }
+.spice-strip span:nth-child(3) { background: var(--cumin); }
+.spice-strip span:nth-child(4) { background: var(--rice); }
+.spice-strip span:nth-child(5) { background: var(--wheat); }
+.spice-strip span:nth-child(6) { background: var(--pulses); }
+
+
 .site-footer {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px 32px;
-  padding: 28px clamp(24px, 5vw, 96px);
+  padding: 38px clamp(24px, 5vw, 96px) 28px;
   background: var(--ink);
   color: var(--line);
   font-size: var(--t-sm);
@@ -1237,3 +1290,9 @@ main:focus {
     transform: none;
   }
 }
+
+/* spice colours on the skill verbs (all pass 7:1 on black) */
+.skill:nth-child(1) .skill-verb { color: var(--turmeric); }
+.skill:nth-child(2) .skill-verb { color: var(--wheat); }
+.skill:nth-child(3) .skill-verb { color: var(--pulses); }
+.skill:nth-child(4) .skill-verb { color: var(--rice); }
