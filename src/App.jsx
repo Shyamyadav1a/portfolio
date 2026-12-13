@@ -9,18 +9,23 @@ import Projects from "./sections/Projects";
 import Skills from "./sections/Skills";
 import Contact from "./sections/Contact";
 import Footer from "./components/Footer";
-import { useRevealOnScroll } from "./hooks/motion";
+import Manifesto from "./sections/Manifesto";
+import Intro from "./components/Intro";
+import { useRevealOnScroll, useMagnetic } from "./hooks/motion";
 
 export default function App() {
   useRevealOnScroll();
+  useMagnetic();
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
+      <Intro />
       <ScrollProgress />
       <Navbar />
       <main id="main" tabIndex={-1}>
         <Hero />
         <Ventures />
+        <Manifesto />
         <About />
         <Approach />
         <Experience />

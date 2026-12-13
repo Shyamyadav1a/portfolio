@@ -9,12 +9,13 @@ export const ventures = [
     role: "Founder",
     category: "Import & Export",
     since: "Present", // PLACEHOLDER: e.g. "2024 – Present"
+    tagline: "Cross-border trade, without the guesswork.",
     summary:
-      "A B2B import–export platform that matches buyers' demand with verified suppliers, from first quote to final shipment.",
+      "Buyers struggle to find suppliers they can trust, and suppliers struggle to reach serious buyers. Yieldport connects the two, verifies who's on each side, and carries a deal from first quote to final shipment.",
     drives: [
-      "Platform and product strategy",
-      "Supplier network and verification",
-      "Trade partnerships and operations",
+      "Platform vision and product roadmap",
+      "Building a verified supplier network",
+      "Trade partnerships and logistics",
     ],
     link: null, // PLACEHOLDER: e.g. "https://yieldport.com"
   },
@@ -22,14 +23,15 @@ export const ventures = [
     id: "vyuhanai",
     name: "VyuhanAI",
     role: "Founder",
-    category: "Consulting",
+    category: "Strategy & AI Consulting",
     since: "Present", // PLACEHOLDER
+    tagline: "Strategy you can act on, AI that holds up.",
     summary:
-      "A consulting firm that helps businesses turn data and AI into strategy they can execute, and systems that hold up in production.",
+      "Vyuha means formation: the arrangement that wins the battle. VyuhanAI helps businesses find where data and AI actually move the numbers, then designs and delivers the systems to get there.",
     drives: [
-      "AI and data strategy engagements",
-      "Client delivery and solution design",
-      "Building the consulting team",
+      "AI and data strategy for clients",
+      "Solution design and delivery",
+      "Growing the consulting practice",
     ],
     link: null, // PLACEHOLDER
   },
@@ -39,49 +41,55 @@ export const ventures = [
     role: "Co-founder & Chief Strategist",
     category: "EdTech",
     since: "Present", // PLACEHOLDER
+    tagline: "Serious learning for students who want more.",
     summary:
-      "An edtech platform built to make rigorous, high-quality learning accessible to every motivated student.",
+      "An edtech platform for ambitious students who want depth, not shortcuts. As Chief Strategist I decide where we compete, how we grow, and what we build next.",
     drives: [
       "Growth and go-to-market strategy",
       "Product direction and roadmap",
-      "Partnerships with institutions",
+      "Partnerships with schools and institutions",
     ],
     link: null, // PLACEHOLDER
   },
 ];
 
+export const heroWords = ["trade", "strategy", "education", "AI"];
+
 export const stats = [
   { value: 3, suffix: "", label: "Ventures founded" },
-  { value: 5, suffix: "+", label: "AI systems built" },
+  { value: 5, suffix: "+", label: "AI and data systems built" },
   { value: 75, suffix: "K+", label: "Samples modelled in research" },
-  { value: 5, suffix: "%", prefix: "Top ", label: "JEE Mains, of 1M+" },
+  { value: 5, suffix: "%", prefix: "Top ", label: "JEE Mains, out of 1M+" },
 ];
+
+export const manifesto =
+  "The best companies are built where a clear strategy meets honest data. I start with the problem, not the technology. I make decisions with numbers, ship before it's perfect, and use AI where it actually earns its place.";
 
 export const experience = [
   {
-    when: "Present",
+    when: "Now",
     title: "Founder, Yieldport",
-    text: "Building an import–export platform connecting buyers with verified suppliers.",
+    text: "Building a B2B import–export platform that connects buyers with verified suppliers and runs deals end to end.",
   },
   {
-    when: "Present",
+    when: "Now",
     title: "Founder, VyuhanAI",
-    text: "Leading a consulting firm focused on AI, data and business strategy.",
+    text: "Running a consulting firm that turns data and AI into strategy and systems clients can execute.",
   },
   {
-    when: "Present",
+    when: "Now",
     title: "Co-founder & Chief Strategist, Pi Pursuit",
-    text: "Setting growth, product and partnership strategy for an edtech platform.",
+    text: "Owning growth, product direction and partnerships for an edtech platform.",
   },
   {
     when: "NIT Calicut",
-    title: "ML Research Intern",
-    text: "Developed hybrid CNN–RF models for sequence analysis, preprocessing 75K+ samples and tuning hyperparameters to reach 85% validation accuracy.",
+    title: "Machine Learning Research Intern",
+    text: "Built hybrid CNN–Random Forest models for sequence analysis. Prepared 75K+ samples and tuned the models to 85% validation accuracy.",
   },
   {
     when: "NIT Calicut",
     title: "Placement Coordinator, Centre for Career Development",
-    text: "Coordinated placement processes, recruiter communication and data tracking for large-scale hiring drives.",
+    text: "Ran placement logistics, recruiter communication and data tracking for large campus hiring drives. This was my first lesson in operations at scale.",
   },
 ];
 
@@ -92,7 +100,7 @@ export const achievements = [
   },
   {
     title: "HackerRank SQL Certification",
-    detail: "Complex joins, subqueries and optimization",
+    detail: "Complex joins, subqueries and query optimization",
   },
   {
     title: "Power BI Data Analyst Certification",
@@ -100,59 +108,93 @@ export const achievements = [
   },
   {
     title: "Top 5% in JEE Mains",
-    detail: "National level, among 1M+ aspirants",
+    detail: "National entrance exam, 1M+ candidates",
   },
 ];
+
+export const projectFilters = ["All", "Forecasting", "GenAI", "Analytics", "Deep Learning"];
 
 export const projects = [
   {
     title: "Supply Chain Demand Forecasting",
+    category: "Forecasting",
     tech: ["Python", "XGBoost", "Time Series"],
-    desc: "Forecasting models on the M5 dataset to improve inventory planning and procurement decisions.",
+    desc: "Forecasting models trained on the M5 retail dataset to predict demand at the item and store level.",
+    impact: "Better forecasts mean leaner inventory and fewer stock-outs, the same problem Yieldport solves for traders.",
     link: "https://github.com/Shyamyadav1a/supply-chain-demand-forecasting",
   },
   {
+    title: "RAG-Based Medical Chatbot",
+    category: "GenAI",
+    tech: ["LangChain", "Gemini API", "Vector Search"],
+    desc: "A retrieval-augmented chatbot that answers medical questions from trusted sources, with context.",
+    impact: "Grounds LLM answers in real documents to cut hallucinations where accuracy matters most.",
+    link: "https://github.com/Shyamyadav1a",
+  },
+  {
     title: "Vendor Performance Analysis",
+    category: "Analytics",
     tech: ["SQL", "Python", "Power BI"],
-    desc: "Analysed vendor profitability and inventory risk, delivering actionable insight through dashboards.",
+    desc: "An end-to-end analysis of vendor profitability, sales velocity and inventory risk.",
+    impact: "Turns raw purchase data into dashboards that tell procurement teams who to scale and who to drop.",
     link: "https://github.com/Shyamyadav1a/Vender_performance",
   },
   {
     title: "Plant Disease Multimodal AI",
+    category: "Deep Learning",
     tech: ["CNN", "Transfer Learning", "Explainable AI"],
-    desc: "An explainable deep learning system for automated plant disease detection.",
+    desc: "A deep learning system that detects plant diseases from images and explains its reasoning.",
+    impact: "Explainability builds the trust farmers and agronomists need before acting on a model.",
     link: "https://github.com/Shyamyadav1a/plant-disease-multimodal-ai",
   },
   {
-    title: "RAG-Based Medical Chatbot",
-    tech: ["LangChain", "Gemini API", "Vector Search"],
-    desc: "A retrieval-augmented chatbot for accurate, context-aware medical answers.",
-    link: "https://github.com/Shyamyadav1a",
-  },
-  {
     title: "Stock Price Prediction AI",
+    category: "Forecasting",
     tech: ["Python", "Time Series", "ML"],
-    desc: "A time-series pipeline to analyse stock trends and the limits of forecasting them.",
+    desc: "A time-series pipeline that models stock trends and tests how far forecasting can go.",
+    impact: "A hands-on study of noisy, non-stationary data, and of being honest about a model's limits.",
     link: "https://github.com/Shyamyadav1a/stockpredictionai",
   },
 ];
 
 export const skills = [
   {
-    title: "Strategy & Venture Building",
-    items: ["Business Strategy", "Go-to-Market", "Product Roadmaps", "Partnerships", "Operations", "Team Building"],
+    verb: "Lead",
+    title: "Strategy & venture building",
+    items: ["Business strategy", "Go-to-market", "Product roadmaps", "Partnerships", "Operations", "Team building"],
   },
   {
-    title: "AI & Deep Learning",
-    items: ["GenAI", "LLMs", "RAG Pipelines", "AI Agents", "CNN", "LSTM", "Transformers", "NLP", "LangChain", "LangGraph", "Prompt Engineering"],
+    verb: "Build",
+    title: "AI & machine learning",
+    items: ["GenAI & LLMs", "RAG pipelines", "AI agents", "LangChain", "LangGraph", "CNN & LSTM", "Transformers", "NLP", "Prompt engineering"],
   },
   {
-    title: "Data Science & Analytics",
-    items: ["EDA", "Statistics", "Hypothesis Testing", "Time Series", "Feature Engineering", "Predictive Analytics", "Power BI"],
+    verb: "Analyse",
+    title: "Data science & analytics",
+    items: ["Time-series forecasting", "Statistics", "Hypothesis testing", "Feature engineering", "Predictive analytics", "Power BI", "SQL"],
   },
   {
-    title: "Engineering & Tools",
-    items: ["Python", "SQL", "C/C++", "JavaScript", "FastAPI", "Pandas", "Scikit-learn", "TensorFlow", "AWS", "Docker", "Git"],
+    verb: "Ship",
+    title: "Engineering & tools",
+    items: ["Python", "JavaScript", "C/C++", "FastAPI", "Pandas", "Scikit-learn", "TensorFlow", "AWS", "Docker", "Git"],
+  },
+];
+
+export const intents = [
+  {
+    label: "Trade with Yieldport",
+    text: "Sourcing, supplying or partnering on import–export.",
+    subject: "Yieldport enquiry",
+  },
+  {
+    label: "Work with VyuhanAI",
+    text: "Strategy, data or AI work for your business.",
+    subject: "VyuhanAI consulting enquiry",
+  },
+  {
+    label: "Partner with Pi Pursuit",
+    text: "Schools, educators and edtech collaborations.",
+    subject: "Pi Pursuit partnership",
   },
 ];
 

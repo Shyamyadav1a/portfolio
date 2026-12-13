@@ -1,5 +1,5 @@
-import SplitHeading from "../components/SplitHeading";
 import { skills } from "../data/content";
+import SplitHeading from "../components/SplitHeading";
 
 export default function Skills() {
   return (
@@ -7,18 +7,21 @@ export default function Skills() {
       <div className="container">
         <div className="section-head">
           <p className="eyebrow" data-reveal>Skills</p>
-          <SplitHeading>What I bring to the table.</SplitHeading>
+          <SplitHeading>Lead. Build. Analyse. Ship.</SplitHeading>
         </div>
 
-        <div className="skill-grid">
+        <div className="skill-list">
           {skills.map((s, i) => (
-            <div key={s.title} className="skill-card" data-reveal style={{ "--i": i % 2 }}>
-              <h3>{s.title}</h3>
-              <ul className="tag-row">
-                {s.items.map((it) => (
-                  <li key={it} className="tag">{it}</li>
-                ))}
-              </ul>
+            <div key={s.title} className="skill-row" data-reveal style={{ "--i": i }}>
+              <p className="skill-verb">{s.verb}</p>
+              <div>
+                <h3>{s.title}</h3>
+                <ul className="tag-row">
+                  {s.items.map((it, j) => (
+                    <li key={it} className="tag" style={{ "--j": j }}>{it}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
           ))}
         </div>

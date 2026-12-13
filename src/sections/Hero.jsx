@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { FaGithub, FaLinkedin, FaArrowRight } from "react-icons/fa";
 import VentureNetwork from "../components/VentureNetwork";
-import { ventures, stats, links } from "../data/content";
+import { ventures, stats, links, heroWords } from "../data/content";
+import Rotator from "../components/Rotator";
 import { prefersReducedMotion } from "../hooks/motion";
 import CountUp from "../components/CountUp";
 
@@ -59,14 +60,15 @@ export default function Hero() {
 
           <h1 className="hero-title">
             <span className="line"><span style={{ "--d": "80ms" }}>I build companies</span></span>
-            <span className="line"><span style={{ "--d": "180ms" }}>with strategy,</span></span>
-            <span className="line"><span style={{ "--d": "280ms" }} className="muted">data and AI.</span></span>
+            <span className="line"><span style={{ "--d": "180ms" }}>in <Rotator words={heroWords} /></span></span>
+            <span className="line"><span style={{ "--d": "280ms" }} className="muted">Driven by data.</span></span>
           </h1>
 
           <p className="hero-lede hero-in" style={{ "--d": "420ms" }}>
-            Founder of Yieldport and VyuhanAI, and co-founder and Chief Strategist
-            at Pi Pursuit. I work where trade, consulting and education meet
-            machine learning, and I turn that into products people use.
+            I'm Shyam, founder of <strong>Yieldport</strong> and{" "}
+            <strong>VyuhanAI</strong>, and co-founder and Chief Strategist at{" "}
+            <strong>Pi Pursuit</strong>. I bring an ML engineer's rigour to
+            business strategy and turn it into companies that ship.
           </p>
 
           <ul className="venture-chips hero-in" style={{ "--d": "520ms" }} aria-label="Ventures">
@@ -82,7 +84,7 @@ export default function Hero() {
           </ul>
 
           <div className="hero-actions hero-in" style={{ "--d": "620ms" }}>
-            <a className="btn btn-primary" href="#ventures">
+            <a className="btn btn-primary magnetic" href="#ventures">
               See my ventures <FaArrowRight aria-hidden="true" className="btn-arrow" />
             </a>
             <a className="btn btn-outline" href={links.resume} target="_blank" rel="noreferrer">

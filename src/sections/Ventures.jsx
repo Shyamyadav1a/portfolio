@@ -51,11 +51,12 @@ export default function Ventures() {
         <div className="section-head section-head-split">
           <div>
             <p className="eyebrow" data-reveal>Ventures</p>
-            <SplitHeading>Three companies, one way of working.</SplitHeading>
+            <SplitHeading>Three companies. One playbook.</SplitHeading>
           </div>
           <p className="section-sub" data-reveal style={{ "--i": 2 }}>
-            I start with the problem, set the strategy, and build the product
-            and the team around it. These are the companies I'm building now.
+            Trade, consulting and education look like three different worlds.
+            The playbook is the same: find a real problem, set a sharp strategy,
+            and build the product and the team around it.
           </p>
         </div>
 
@@ -69,6 +70,7 @@ export default function Ventures() {
                   <span className="tag tag-dark">{v.category}</span>
                 </div>
                 <h3>{v.name}</h3>
+                <p className="venture-tagline">{v.tagline}</p>
                 <p className="venture-role">
                   {v.role} <span aria-hidden="true">·</span> {v.since}
                 </p>

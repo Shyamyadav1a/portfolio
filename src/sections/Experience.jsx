@@ -29,7 +29,7 @@ export default function Experience() {
       <div className="container">
         <div className="section-head">
           <p className="eyebrow" data-reveal>Experience</p>
-          <SplitHeading>From research to running companies.</SplitHeading>
+          <SplitHeading>From the research lab to the founder's seat.</SplitHeading>
         </div>
 
         <div className="exp-layout">
