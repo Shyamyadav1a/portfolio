@@ -3,7 +3,7 @@ import { ventures } from "../data/content";
 export default function Ventures() {
   return (
     <section id="ventures" className="ventures" aria-labelledby="ventures-title">
-      <div className="wrap ventures-intro">
+      <div className="block ventures-intro" data-tone="ink" data-label="Ventures" data-note="Three companies, one way of working" data-nav="ventures">
         <h2 id="ventures-title" className="h-section" data-reveal>
           Three companies, one way of working.
         </h2>
@@ -14,34 +14,42 @@ export default function Ventures() {
         </p>
       </div>
 
-      <div className="stack">
-        {ventures.map((v) => (
-          <article key={v.id} id={v.id} className={`panel panel-${v.tone}`} aria-labelledby={`${v.id}-name`}>
-            <div className="wrap panel-inner">
-              <header className="panel-head">
-                <p className="panel-meta">
-                  <span>{v.category}</span>
-                  <span>{v.role}</span>
-                </p>
-                <h3 id={`${v.id}-name`} className="panel-name">{v.name}</h3>
-              </header>
-              <div className="panel-body">
-                <p className="panel-tagline">{v.tagline}</p>
-                <p className="panel-summary">{v.summary}</p>
-                <h4 className="panel-sub">What I drive</h4>
-                <ul className="panel-list">
-                  {v.drives.map((d) => <li key={d}>{d}</li>)}
-                </ul>
-                {v.link && (
-                  <a className="btn btn-on" href={v.link} target="_blank" rel="noreferrer">
-                    Visit {v.name}
-                  </a>
-                )}
-              </div>
+      {ventures.map((v) => (
+        <article
+          key={v.id}
+          id={v.id}
+          className="block venture"
+          data-tone={v.tone}
+          data-label={v.name}
+          data-note={v.role}
+          data-nav="ventures"
+          aria-labelledby={`${v.id}-name`}
+        >
+          <div className={`venture-card card-${v.tone}`} data-reveal>
+            <p className="venture-meta">
+              <span>{v.category}</span>
+              <span>{v.role}</span>
+              <span>{v.since}</span>
+            </p>
+            <h3 id={`${v.id}-name`} className="venture-name">{v.name}</h3>
+            <p className="venture-tagline">{v.tagline}</p>
+          </div>
+          <div className="venture-detail" data-reveal>
+            <p className="venture-summary">{v.summary}</p>
+            <div>
+              <h4 className="venture-sub">What I drive</h4>
+              <ul className="venture-list">
+                {v.drives.map((d) => <li key={d}>{d}</li>)}
+              </ul>
+              {v.link && (
+                <a className="text-link" href={v.link} target="_blank" rel="noreferrer">
+                  Visit {v.name}
+                </a>
+              )}
             </div>
-          </article>
-        ))}
-      </div>
+          </div>
+        </article>
+      ))}
     </section>
   );
 }

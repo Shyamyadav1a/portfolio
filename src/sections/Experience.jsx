@@ -2,8 +2,8 @@ import { experience, achievements } from "../data/content";
 
 export default function Experience() {
   return (
-    <section id="experience" className="section experience">
-      <div className="wrap exp-grid">
+    <section id="experience" className="block experience" data-tone="red" data-label="Experience" data-note="From the lab to the founder's seat" data-nav="experience">
+      <div className="exp-grid">
         <div>
           <h2 className="h-section" data-reveal>From the research lab to the founder's seat.</h2>
           <ol className="timeline">
