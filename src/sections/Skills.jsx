@@ -1,27 +1,18 @@
 import { skills } from "../data/content";
-import SplitHeading from "../components/SplitHeading";
 
 export default function Skills() {
   return (
-    <section id="skills" className="section-pad band-soft">
-      <div className="container">
-        <div className="section-head">
-          <p className="eyebrow" data-reveal>Skills</p>
-          <SplitHeading>Lead. Build. Analyse. Ship.</SplitHeading>
-        </div>
-
-        <div className="skill-list">
-          {skills.map((s, i) => (
-            <div key={s.title} className="skill-row" data-reveal style={{ "--i": i }}>
-              <p className="skill-verb">{s.verb}</p>
-              <div>
-                <h3>{s.title}</h3>
-                <ul className="tag-row">
-                  {s.items.map((it, j) => (
-                    <li key={it} className="tag" style={{ "--j": j }}>{it}</li>
-                  ))}
-                </ul>
-              </div>
+    <section id="skills" className="section skills">
+      <div className="wrap">
+        <h2 className="h-section" data-reveal>What I bring to a team.</h2>
+        <div className="skills-grid">
+          {skills.map((s) => (
+            <div key={s.verb} className="skill" data-reveal>
+              <p className="skill-verb" aria-hidden="true">{s.verb}</p>
+              <h3 className="skill-title">{s.title}</h3>
+              <ul>
+                {s.items.map((i) => <li key={i}>{i}</li>)}
+              </ul>
             </div>
           ))}
         </div>

@@ -48,27 +48,3 @@ export function useActiveSection(ids) {
   }, [ids]);
   return active;
 }
-
-// Buttons with the "magnetic" class lean towards the pointer.
-export function useMagnetic() {
-  useEffect(() => {
-    if (prefersReducedMotion() || !window.matchMedia("(hover: hover)").matches) return;
-    const els = [...document.querySelectorAll(".magnetic")];
-    const handlers = els.map((el) => {
-      const move = (e) => {
-        const r = el.getBoundingClientRect();
-        const x = e.clientX - (r.left + r.width / 2);
-        const y = e.clientY - (r.top + r.height / 2);
-        el.style.transform = `translate(${x * 0.25}px, ${y * 0.35}px)`;
-      };
-      const leave = () => { el.style.transform = ""; };
-      el.addEventListener("pointermove", move);
-      el.addEventListener("pointerleave", leave);
-      return () => {
-        el.removeEventListener("pointermove", move);
-        el.removeEventListener("pointerleave", leave);
-      };
-    });
-    return () => handlers.forEach((off) => off());
-  }, []);
-}

@@ -5,6 +5,7 @@
 export const ventures = [
   {
     id: "yieldport",
+    tone: "ink",
     name: "Yieldport",
     role: "Founder",
     category: "Import & Export",
@@ -21,6 +22,7 @@ export const ventures = [
   },
   {
     id: "vyuhanai",
+    tone: "red",
     name: "VyuhanAI",
     role: "Founder",
     category: "Strategy & AI Consulting",
@@ -37,6 +39,7 @@ export const ventures = [
   },
   {
     id: "pipursuit",
+    tone: "paper",
     name: "Pi Pursuit",
     role: "Co-founder & Chief Strategist",
     category: "EdTech",
@@ -53,7 +56,6 @@ export const ventures = [
   },
 ];
 
-export const heroWords = ["trade", "strategy", "education", "AI"];
 
 export const stats = [
   { value: 3, suffix: "", label: "Ventures founded" },
