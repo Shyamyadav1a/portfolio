@@ -1,113 +1,132 @@
-import { useEffect, useState } from "react";
-import { FaGithub, FaLinkedin, FaFileDownload } from "react-icons/fa";
-import heroImage from "../assets/Shyam_portfolio.jpg";
+import { useEffect, useRef, useState } from "react";
+import { FaGithub, FaLinkedin, FaArrowRight } from "react-icons/fa";
+import heroImage from "../assets/hero-workspace.jpg";
+import { ventures, stats, links } from "../data/content";
+import { prefersReducedMotion } from "../hooks/motion";
+import CountUp from "../components/CountUp";
+
+const TYPED = ["Yieldport", "VyuhanAI", "Pi Pursuit", "AI systems that ship"];
+
+function useTyped(words) {
+  const [text, setText] = useState(() => (prefersReducedMotion() ? words[0] : ""));
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let w = 0, c = 0, deleting = false, t;
+    const step = () => {
+      const word = words[w];
+      if (!deleting && c < word.length) {
+        c++; t = setTimeout(step, 75);
+      } else if (!deleting) {
+        deleting = true; t = setTimeout(step, 1600);
+      } else if (c > 0) {
+        c--; t = setTimeout(step, 40);
+      } else {
+        deleting = false; w = (w + 1) % words.length; t = setTimeout(step, 250);
+      }
+      setText(word.slice(0, c));
+    };
+    t = setTimeout(step, 900);
+    return () => clearTimeout(t);
+  }, [words]);
+  return text;
+}
 
 export default function Hero() {
-  const words = [
-    "Generative AI",
-    "Deep Learning",
-    "Time Series Forecasting",
-    "Machine Learning Systems",
-    "Applied Artificial Intelligence",
-  ];
+  const typed = useTyped(TYPED);
+  const ref = useRef(null);
 
-  const [text, setText] = useState("");
-  const [wordIndex, setWordIndex] = useState(0);
-  const [charIndex, setCharIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-
+  // Spotlight that follows the pointer over the dot grid.
   useEffect(() => {
-    const currentWord = words[wordIndex];
-    let timeout;
-
-    if (!isDeleting && charIndex < currentWord.length) {
-      timeout = setTimeout(() => {
-        setText(currentWord.slice(0, charIndex + 1));
-        setCharIndex(charIndex + 1);
-      }, 80);
-    } else if (isDeleting && charIndex > 0) {
-      timeout = setTimeout(() => {
-        setText(currentWord.slice(0, charIndex - 1));
-        setCharIndex(charIndex - 1);
-      }, 50);
-    } else if (!isDeleting && charIndex === currentWord.length) {
-      timeout = setTimeout(() => setIsDeleting(true), 1500);
-    } else if (isDeleting && charIndex === 0) {
-      setIsDeleting(false);
-      setWordIndex((prev) => (prev + 1) % words.length);
-    }
-
-    return () => clearTimeout(timeout);
-  }, [charIndex, isDeleting, wordIndex, words]);
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+    const onMove = (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    el.addEventListener("pointermove", onMove);
+    return () => el.removeEventListener("pointermove", onMove);
+  }, []);
 
   return (
-    <section className="hero-section">
-      <div className="container hero-grid">
-        
-        {/* LEFT CONTENT */}
-        <div>
-          <p className="hero-greet">HELLO!</p>
-
-          <h1 className="hero-name">
-            I'm <span className="gradient-text">Shyam</span>
-          </h1>
-
-          <h2 className="hero-role">
-            Aspiring Data Scientist & Machine Learning Engineer
-          </h2>
-
-          <p className="hero-desc">
-            I am driven by the challenge of transforming raw data into meaningful
-            insights and scalable, real-world solutions using data science,
-            machine learning, and applied artificial intelligence.
+    <section id="top" className="hero" ref={ref}>
+      <div className="hero-grid-bg" aria-hidden="true" />
+      <div className="container hero-layout">
+        <div className="hero-copy">
+          <p className="eyebrow hero-in" style={{ "--d": "0ms" }}>
+            Shyam Yadav · Founder · Strategist · AI Engineer
           </p>
 
-          <div className="hero-actions">
-            <a
-              className="btn"
-              href="https://drive.google.com/file/d/1i1ARrrzXjt9zUAYne4xF9DDe6py_ECmT/view"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <FaFileDownload /> Resume
-            </a>
+          <h1 className="hero-title">
+            <span className="line"><span style={{ "--d": "80ms" }}>I build companies</span></span>
+            <span className="line"><span style={{ "--d": "180ms" }}>with strategy,</span></span>
+            <span className="line"><span style={{ "--d": "280ms" }} className="muted">data and AI.</span></span>
+          </h1>
 
-            <a
-              className="btn outline"
-              href="https://github.com/Shyamyadav1a"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-            >
+          <p className="hero-lede hero-in" style={{ "--d": "420ms" }}>
+            Founder of Yieldport and VyuhanAI, and co-founder and Chief Strategist
+            at Pi Pursuit. I work where trade, consulting and education meet
+            machine learning, and I turn that into products people use.
+          </p>
+
+          <ul className="venture-chips hero-in" style={{ "--d": "520ms" }} aria-label="Ventures">
+            {ventures.map((v) => (
+              <li key={v.id}>
+                <a href={`#${v.id}`}>
+                  <span className="chip-dot" aria-hidden="true" />
+                  {v.name}
+                  <span className="chip-cat">{v.category}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="hero-actions hero-in" style={{ "--d": "620ms" }}>
+            <a className="btn btn-primary" href="#ventures">
+              See my ventures <FaArrowRight aria-hidden="true" className="btn-arrow" />
+            </a>
+            <a className="btn btn-outline" href={links.resume} target="_blank" rel="noreferrer">
+              Résumé
+            </a>
+            <a className="icon-btn" href={links.github} target="_blank" rel="noreferrer" aria-label="GitHub">
               <FaGithub />
             </a>
-
-            <a
-              className="btn outline"
-              href="https://www.linkedin.com/in/shyamyadavb22/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-            >
+            <a className="icon-btn" href={links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
               <FaLinkedin />
             </a>
           </div>
         </div>
 
-        {/* RIGHT IMAGE */}
-        <div className="hero-image">
-          
-          {/* TYPING CODE COMMENT */}
-          <div className="hero-typing">
-            <span className="comment">// I specialize in </span>
-            <span className="typed-text">{text}</span>
-            <span className="cursor">|</span>
+        <div className="hero-visual hero-in" style={{ "--d": "300ms" }}>
+          <div className="hero-photo">
+            <img src={heroImage} alt="" width="1400" height="933" />
           </div>
-
-          <img src={heroImage} alt="Shyam developer workspace" />
+          <div className="hero-terminal" aria-live="off">
+            <span className="term-dots" aria-hidden="true"><i /><i /><i /></span>
+            <span className="term-line">
+              <span className="term-comment">// currently building</span>
+              <br />
+              <span className="term-prompt">&gt;</span> <span className="term-typed">{typed}</span>
+              <span className="term-cursor" aria-hidden="true" />
+            </span>
+          </div>
         </div>
+      </div>
+
+      <div className="container">
+        <dl className="stats" data-reveal>
+          {stats.map((s) => (
+            <div key={s.label} className="stat">
+              <dt>{s.label}</dt>
+              <dd>
+                {s.prefix}
+                <CountUp to={s.value} />
+                {s.suffix}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
 }
-

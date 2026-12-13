@@ -1,45 +1,42 @@
-import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaEnvelope, FaArrowRight } from "react-icons/fa";
+import { links } from "../data/content";
 
 export default function Contact() {
   return (
-    <section id="contact">
-      <div className="container">
-        <h2>Ready to Build Scalable Systems?</h2>
-        <p className="section-sub">
-          Open to collaborations, freelance projects, and full-time engineering roles.
-        </p>
-
-        <div className="contact-grid">
-          <div className="card contact-card">
-            <FaEnvelope className="contact-icon" />
-            <h4>Email</h4>
-            <p>shyamnitc@gmail.com</p>
-          </div>
-
-          <div className="card contact-card">
-            <FaLinkedin className="contact-icon" />
-            <h4>LinkedIn</h4>
-            <a
-              href="https://www.linkedin.com/in/shyamyadavb22/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View Profile
-            </a>
-          </div>
-
-          <div className="card contact-card">
-            <FaGithub className="contact-icon" />
-            <h4>GitHub</h4>
-            <a
-              href="https://github.com/Shyamyadav1a"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View Projects
-            </a>
-          </div>
+    <section id="contact" className="band-dark section-pad">
+      <div className="container contact-layout" data-reveal>
+        <div>
+          <p className="eyebrow">Contact</p>
+          <h2>Let's build something together.</h2>
+          <p className="section-sub">
+            Open to partnerships, consulting work through VyuhanAI, trade
+            enquiries for Yieldport, and conversations about AI and education.
+          </p>
+          <a className="btn btn-light" href={`mailto:${links.email}`}>
+            Email me <FaArrowRight aria-hidden="true" className="btn-arrow" />
+          </a>
         </div>
+
+        <ul className="contact-list">
+          <li>
+            <a href={`mailto:${links.email}`}>
+              <FaEnvelope aria-hidden="true" />
+              <span><span className="cl-k">Email</span>{links.email}</span>
+            </a>
+          </li>
+          <li>
+            <a href={links.linkedin} target="_blank" rel="noreferrer">
+              <FaLinkedin aria-hidden="true" />
+              <span><span className="cl-k">LinkedIn</span>shyamyadavb22</span>
+            </a>
+          </li>
+          <li>
+            <a href={links.github} target="_blank" rel="noreferrer">
+              <FaGithub aria-hidden="true" />
+              <span><span className="cl-k">GitHub</span>Shyamyadav1a</span>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
   );

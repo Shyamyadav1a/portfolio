@@ -1,51 +1,45 @@
+const FACTS = [
+  { k: "Roles", v: "Founder, Co-founder, Chief Strategist" },
+  { k: "Industries", v: "Trade, consulting, education" },
+  { k: "Toolkit", v: "Strategy, ML, GenAI, analytics" },
+  { k: "Trained at", v: "NIT Calicut" },
+];
+
 export default function About() {
   return (
-    <section id="about">
-      <div className="container about-grid">
-        {/* LEFT */}
-        <div>
-          <h2>About Me</h2>
-
-          <p>
-            I am Shyam, an aspiring Data Scientist and Machine Learning Engineer
-            with strong hands-on experience in data analysis, predictive modeling,
-            and applied artificial intelligence.
-          </p>
-
-          <p>
-            My work spans the end-to-end data lifecycle-from data extraction,
-            cleaning, and exploratory analysis to feature engineering and building
-            machine learning models for forecasting, analytics, and intelligent systems.
-          </p>
-
-          <p>
-            I am actively seeking opportunities where I can contribute as a
-            Data Scientist, Machine Learning Engineer, or Software Development Engineer,
-            while continuously growing in applied AI and large-scale systems.
-          </p>
+    <section id="about" className="section-pad">
+      <div className="container about-layout">
+        <div data-reveal>
+          <p className="eyebrow">About</p>
+          <h2>A founder with an engineer's toolkit.</h2>
         </div>
 
-        {/* RIGHT */}
-        <div className="about-cards">
-          <div className="card">
-            <strong>Profile:</strong>
-            <p>Generative AI & Machine Learning Engineer</p>
-          </div>
+        <div className="about-body" data-reveal>
+          <p>
+            I'm Shyam. I build companies, and I use data and AI to make them
+            sharper. At <strong>Yieldport</strong> I'm building a platform that
+            makes cross-border trade simpler for buyers and suppliers. At{" "}
+            <strong>VyuhanAI</strong> I help businesses turn data and AI into
+            strategy they can execute. At <strong>Pi Pursuit</strong>, as
+            co-founder and Chief Strategist, I shape how we grow and what we build
+            for students.
+          </p>
+          <p>
+            My foundation is engineering. I trained in machine learning at NIT
+            Calicut, where I built deep learning models in research and
+            forecasting, RAG and analytics systems on my own. That background
+            shapes how I lead: decisions grounded in data, and products that
+            hold up in the real world.
+          </p>
 
-          <div className="card">
-            <strong>Primary Focus:</strong>
-            <p>ML, AI, NLP, RAG Pipelines, & Predictive Analytics</p>
-          </div>
-
-          <div className="card">
-            <strong>Tech Stack:</strong>
-            <p>Python, TensorFlow, Scikit-Learn, LangChain, Git, AWS</p>
-          </div>
-
-          <div className="card">
-            <strong>Goal:</strong>
-            <p>Building scalable AI agents & data-driven solutions</p>
-          </div>
+          <dl className="facts">
+            {FACTS.map((f) => (
+              <div key={f.k}>
+                <dt>{f.k}</dt>
+                <dd>{f.v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

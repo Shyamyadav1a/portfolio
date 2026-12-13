@@ -1,38 +1,27 @@
+import { skills } from "../data/content";
+
 export default function Skills() {
   return (
-    <section id="skills">
+    <section id="skills" className="section-pad band-soft">
       <div className="container">
-        <h2>Skills</h2>
+        <div className="section-head" data-reveal>
+          <p className="eyebrow">Skills</p>
+          <h2>What I bring to the table.</h2>
+        </div>
 
-        <div className="skills-block">
-          <Skill title="Data Science & Analytics">
-            EDA, Statistical Analysis, Hypothesis Testing,
-            Time Series, Feature Engineering, Predictive Analytics, Business Intelligence
-          </Skill>
-
-          <Skill title="AI & Deep Learning">
-            GenAI, LLMs, RAG Pipelines, AI Agents, Deep Learning, CNN, LSTM, Transformers, NLP, Semantic Search, Word Embeddings, LangChain, Prompt Engineering
-          </Skill>
-
-          <Skill title="Software Development">
-            Python, SQL, C/C++, JavaScript,
-            OOP, Data Structures & Algorithms, FastAPI, Backend Integration
-          </Skill>
-
-          <Skill title="Tools & Platforms">
-            Pandas, NumPy, Scikit-learn, TensorFlow, Power BI, Git, GitHub, VS Code, Jupyter, AWS, Docker, LangChain, LangGraph
-          </Skill>
+        <div className="skill-grid">
+          {skills.map((s, i) => (
+            <div key={s.title} className="skill-card" data-reveal style={{ "--i": i % 2 }}>
+              <h3>{s.title}</h3>
+              <ul className="tag-row">
+                {s.items.map((it) => (
+                  <li key={it} className="tag">{it}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>
-  );
-}
-
-function Skill({ title, children }) {
-  return (
-    <div className="card">
-      <h3>{title}</h3>
-      <p>{children}</p>
-    </div>
   );
 }
