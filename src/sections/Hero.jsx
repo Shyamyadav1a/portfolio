@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { FaGithub, FaLinkedin, FaArrowRight } from "react-icons/fa";
-import heroImage from "../assets/hero-workspace.jpg";
+import VentureNetwork from "../components/VentureNetwork";
 import { ventures, stats, links } from "../data/content";
 import { prefersReducedMotion } from "../hooks/motion";
 import CountUp from "../components/CountUp";
@@ -98,8 +98,8 @@ export default function Hero() {
         </div>
 
         <div className="hero-visual hero-in" style={{ "--d": "300ms" }}>
-          <div className="hero-photo">
-            <img src={heroImage} alt="" width="1400" height="933" />
+          <div className="hero-panel">
+            <VentureNetwork />
           </div>
           <div className="hero-terminal" aria-live="off">
             <span className="term-dots" aria-hidden="true"><i /><i /><i /></span>

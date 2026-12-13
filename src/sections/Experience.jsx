@@ -1,16 +1,39 @@
+import { useEffect, useRef } from "react";
+import SplitHeading from "../components/SplitHeading";
 import { experience, achievements } from "../data/content";
 
 export default function Experience() {
+  const line = useRef(null);
+
+  // The timeline line fills as you scroll past it.
+  useEffect(() => {
+    const el = line.current;
+    let raf;
+    const update = () => {
+      raf = null;
+      const r = el.getBoundingClientRect();
+      const p = (window.innerHeight * 0.65 - r.top) / r.height;
+      el.style.setProperty("--fill", Math.max(0, Math.min(1, p)).toFixed(3));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
     <section id="experience" className="section-pad band-soft">
       <div className="container">
-        <div className="section-head" data-reveal>
-          <p className="eyebrow">Experience</p>
-          <h2>From research to running companies.</h2>
+        <div className="section-head">
+          <p className="eyebrow" data-reveal>Experience</p>
+          <SplitHeading>From research to running companies.</SplitHeading>
         </div>
 
         <div className="exp-layout">
-          <ol className="timeline" data-reveal>
+          <ol className="timeline" data-reveal ref={line}>
             {experience.map((e, i) => (
               <li key={e.title} className="timeline-item" style={{ "--i": i }}>
                 <span className="timeline-dot" aria-hidden="true" />

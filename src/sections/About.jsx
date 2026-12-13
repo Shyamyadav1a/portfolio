@@ -1,3 +1,4 @@
+import SplitHeading from "../components/SplitHeading";
 const FACTS = [
   { k: "Roles", v: "Founder, Co-founder, Chief Strategist" },
   { k: "Industries", v: "Trade, consulting, education" },
@@ -9,9 +10,9 @@ export default function About() {
   return (
     <section id="about" className="section-pad">
       <div className="container about-layout">
-        <div data-reveal>
-          <p className="eyebrow">About</p>
-          <h2>A founder with an engineer's toolkit.</h2>
+        <div className="about-head">
+          <p className="eyebrow" data-reveal>About</p>
+          <SplitHeading>A founder with an engineer's toolkit.</SplitHeading>
         </div>
 
         <div className="about-body" data-reveal>

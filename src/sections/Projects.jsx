@@ -1,3 +1,4 @@
+import SplitHeading from "../components/SplitHeading";
 import { FaGithub, FaArrowRight } from "react-icons/fa";
 import { projects } from "../data/content";
 
@@ -5,10 +6,10 @@ export default function Projects() {
   return (
     <section id="projects" className="section-pad">
       <div className="container">
-        <div className="section-head" data-reveal>
-          <p className="eyebrow">Projects</p>
-          <h2>Things I've built.</h2>
-          <p className="section-sub">
+        <div className="section-head">
+          <p className="eyebrow" data-reveal>Projects</p>
+          <SplitHeading>Things I've built.</SplitHeading>
+          <p className="section-sub" data-reveal style={{ "--i": 2 }}>
             Forecasting engines, analytics and AI systems, built to solve real
             problems.
           </p>

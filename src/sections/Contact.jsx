@@ -1,3 +1,4 @@
+import SplitHeading from "../components/SplitHeading";
 import { FaGithub, FaLinkedin, FaEnvelope, FaArrowRight } from "react-icons/fa";
 import { links } from "../data/content";
 
@@ -7,7 +8,7 @@ export default function Contact() {
       <div className="container contact-layout" data-reveal>
         <div>
           <p className="eyebrow">Contact</p>
-          <h2>Let's build something together.</h2>
+          <SplitHeading>Let's build something together.</SplitHeading>
           <p className="section-sub">
             Open to partnerships, consulting work through VyuhanAI, trade
             enquiries for Yieldport, and conversations about AI and education.

@@ -1,12 +1,13 @@
+import SplitHeading from "../components/SplitHeading";
 import { skills } from "../data/content";
 
 export default function Skills() {
   return (
     <section id="skills" className="section-pad band-soft">
       <div className="container">
-        <div className="section-head" data-reveal>
-          <p className="eyebrow">Skills</p>
-          <h2>What I bring to the table.</h2>
+        <div className="section-head">
+          <p className="eyebrow" data-reveal>Skills</p>
+          <SplitHeading>What I bring to the table.</SplitHeading>
         </div>
 
         <div className="skill-grid">
