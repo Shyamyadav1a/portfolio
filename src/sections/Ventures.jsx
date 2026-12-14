@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ventures } from "../data/content";
+import VentureMotif from "../components/VentureMotif";
 
 export default function Ventures() {
   const [index, setIndex] = useState(0);
@@ -57,8 +58,12 @@ export default function Ventures() {
               className="tab"
               onClick={() => setIndex(i)}
             >
-              <span className="tab-name">{x.name}</span>
+              <span className="tab-top">
+                <i className={`dot dot-${x.tone}`} aria-hidden="true" />
+                <span className="tab-name">{x.name}</span>
+              </span>
               <span className="tab-role">{x.category}</span>
+              <span className="tab-cue" aria-hidden="true">{i === index ? "Showing" : "View"}</span>
             </button>
           ))}
         </div>
@@ -72,15 +77,20 @@ export default function Ventures() {
           tabIndex={0}
         >
           <div className="vp-main">
-            <p className="vp-role">{v.role}, {v.since.toLowerCase() === "present" ? "now" : v.since}</p>
+            <p className="vp-role">{v.role}</p>
             <p className="vp-tagline">{v.tagline}</p>
+            <VentureMotif id={v.id} />
           </div>
-          <div className="vp-side">
+          <div className="vp-sheet">
             <p className="vp-summary">{v.summary}</p>
             <h3 className="vp-sub">What I drive</h3>
             <ul className="vp-list">
               {v.drives.map((d) => <li key={d}>{d}</li>)}
             </ul>
+            <dl className="vp-facts">
+              <div><dt>Sector</dt><dd>{v.category}</dd></div>
+              <div><dt>Status</dt><dd><i className="live" aria-hidden="true" />{v.since === "Present" ? "Active" : v.since}</dd></div>
+            </dl>
             {v.link && (
               <a className="btn btn-ink" href={v.link} target="_blank" rel="noreferrer">Visit {v.name}</a>
             )}

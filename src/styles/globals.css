@@ -517,53 +517,57 @@ main:focus {
 .tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin-top: clamp(56px, 6vw, 88px);
+  gap: 12px;
+  margin-top: clamp(48px, 5vw, 72px);
 }
 
 .tab {
   position: relative;
   display: grid;
-  gap: 2px;
-  padding: 20px 16px 20px 0;
-  border: 0;
-  border-top: 2px solid var(--rule);
-  background: none;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 4px 16px;
+  min-height: 112px;
+  padding: 20px 22px;
+  border: 1.5px solid var(--rule);
+  border-radius: 18px;
+  background: transparent;
   color: inherit;
   text-align: left;
   cursor: pointer;
-  opacity: 0.74;
-  transition: opacity 0.25s;
-}
-
-.tab::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -2px;
-  height: 6px;
-  background: var(--fg);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.5s var(--ease);
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s, transform 0.3s var(--ease);
 }
 
 .tab:hover {
-  opacity: 0.9;
+  border-color: var(--fg);
+  transform: translateY(-3px);
 }
 
 .tab[aria-selected="true"] {
-  opacity: 1;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  transform: none;
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.6);
 }
 
-.tab[aria-selected="true"]::before {
-  transform: scaleX(1);
+.tab-top {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tab .dot {
+  width: 14px;
+  height: 14px;
+  box-shadow: 0 0 0 2px currentColor;
 }
 
 .tab-name {
-  font-size: clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
+  font-size: clamp(1.375rem, 1rem + 1.1vw, 2rem);
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
 }
 
 .tab-role {
@@ -571,30 +575,112 @@ main:focus {
   font-weight: 600;
 }
 
+.tab-cue {
+  justify-self: end;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.tab[aria-selected="true"] .tab-cue {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+}
+
 .venture-panel {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 40px clamp(40px, 6vw, 112px);
-  margin-top: clamp(40px, 5vw, 72px);
-  min-height: 420px;
-  animation: fade-up 0.55s var(--ease) both;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px clamp(40px, 5vw, 88px);
+  align-items: stretch;
+  margin-top: clamp(40px, 4vw, 56px);
 }
 
 .venture-panel:focus-visible {
   outline-offset: 12px;
 }
 
+.vp-main {
+  display: flex;
+  flex-direction: column;
+  animation: fade-up 0.5s var(--ease) both;
+}
+
 .vp-role {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  font-size: var(--t-sm);
   font-weight: 700;
 }
 
 .vp-tagline {
-  margin-top: 16px;
-  font-size: clamp(2.5rem, 1rem + 4.4vw, 5.75rem);
+  margin-top: 24px;
+  font-size: clamp(2.25rem, 1rem + 2.8vw, 4rem);
   font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.05em;
+  line-height: 1;
+  letter-spacing: -0.045em;
   text-wrap: balance;
+  max-width: 14ch;
+}
+
+.motif {
+  width: 100%;
+  max-width: 520px;
+  margin-top: auto;
+  padding-top: 40px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.motif path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.4s 0.15s var(--ease) forwards;
+}
+
+.motif path.faint {
+  stroke-width: 1.5;
+  opacity: 0.45;
+  animation-duration: 1.8s;
+}
+
+.motif path.faint[stroke-dasharray] {
+  stroke-dasharray: 0.012 0.012;
+  stroke-dashoffset: 0;
+  animation: fade-in 1s 0.6s both;
+}
+
+.motif .ring {
+  stroke-width: 2;
+  fill: none;
+}
+
+.motif .fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.motif .node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop 0.5s calc(0.3s + var(--i, 0) * 0.12s) var(--ease) both;
+}
+
+.vp-sheet {
+  padding: clamp(28px, 3vw, 44px);
+  border-radius: 24px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.5);
+  animation: fade-up 0.55s 0.08s var(--ease) both;
 }
 
 .vp-summary {
@@ -603,19 +689,74 @@ main:focus {
 }
 
 .vp-sub {
-  margin-top: 32px;
+  margin-top: 28px;
   font-size: var(--t-sm);
   font-weight: 700;
+  color: var(--graphite);
 }
 
 .vp-list {
-  margin: 8px 0 24px;
+  margin: 8px 0 0;
 }
 
 .vp-list li {
-  padding: 13px 0;
-  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
   font-weight: 600;
+}
+
+.vp-list li::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.5 11.5l3 3 6-6.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 22px no-repeat;
+}
+
+.ventures.tone-red .vp-list li::before,
+.ventures.tone-cumin .vp-list li::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.5 11.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.vp-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.vp-facts > div {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--snow);
+}
+
+.vp-facts dt {
+  font-size: 0.8125rem;
+  color: var(--slate);
+}
+
+.vp-facts dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--turmeric);
+  box-shadow: 0 0 0 4px rgba(226, 161, 27, 0.25);
+}
+
+.vp-sheet .btn {
+  margin-top: 24px;
 }
 
 /* ---------- about ---------- */
@@ -1194,6 +1335,19 @@ main:focus {
   to { transform: translateY(0); }
 }
 
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
 @keyframes grow {
   from { transform: scaleY(0); }
   to { transform: scaleY(1); }
@@ -1336,7 +1490,12 @@ main:focus {
   }
 
   .tab {
-    padding-block: 14px;
+    min-height: 0;
+    padding: 16px 18px;
+  }
+
+  .vp-facts {
+    grid-template-columns: 1fr;
   }
 
   .skills-grid,
