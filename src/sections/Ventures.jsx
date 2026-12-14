@@ -1,55 +1,92 @@
+import { useEffect, useRef, useState } from "react";
 import { ventures } from "../data/content";
 
 export default function Ventures() {
-  return (
-    <section id="ventures" className="ventures" aria-labelledby="ventures-title">
-      <div className="block ventures-intro" data-tone="ink" data-label="Ventures" data-note="Three companies, one way of working" data-nav="ventures">
-        <h2 id="ventures-title" className="h-section" data-reveal>
-          Three companies, one way of working.
-        </h2>
-        <p className="intro-text" data-reveal>
-          Trade, consulting and education look like different worlds. I run
-          them the same way: find the real problem, pick a sharp strategy, then
-          build the product and the team around it.
-        </p>
-      </div>
+  const [index, setIndex] = useState(0);
+  const tabs = useRef([]);
+  const v = ventures[index];
 
-      {ventures.map((v) => (
-        <article
+  // Links like #venture-pipursuit (from the hero board) open that tab.
+  useEffect(() => {
+    const pick = () => {
+      const i = ventures.findIndex((x) => `#venture-${x.id}` === window.location.hash);
+      if (i >= 0) setIndex(i);
+    };
+    pick();
+    window.addEventListener("hashchange", pick);
+    return () => window.removeEventListener("hashchange", pick);
+  }, []);
+
+  const onKey = (e) => {
+    const n = ventures.length;
+    let next = null;
+    if (e.key === "ArrowRight") next = (index + 1) % n;
+    if (e.key === "ArrowLeft") next = (index - 1 + n) % n;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = n - 1;
+    if (next === null) return;
+    e.preventDefault();
+    setIndex(next);
+    tabs.current[next]?.focus();
+  };
+
+  return (
+    <section id="ventures" className={`ventures tone-${v.tone}`} aria-labelledby="ventures-title">
+      {ventures.map((x) => <span key={x.id} id={`venture-${x.id}`} className="anchor" />)}
+      <div className="wrap">
+        <div className="ventures-head">
+          <h2 id="ventures-title" className="h-section">Three companies, one way of working.</h2>
+          <p className="ventures-intro">
+            Trade, consulting and education look like different worlds. I run
+            them the same way: find the real problem, pick a sharp strategy,
+            then build the product and the team around it.
+          </p>
+        </div>
+
+        <div className="tabs" role="tablist" aria-label="Ventures" onKeyDown={onKey}>
+          {ventures.map((x, i) => (
+            <button
+              key={x.id}
+              ref={(el) => (tabs.current[i] = el)}
+              type="button"
+              role="tab"
+              id={`tab-${x.id}`}
+              aria-selected={i === index}
+              aria-controls={`panel-${x.id}`}
+              tabIndex={i === index ? 0 : -1}
+              className="tab"
+              onClick={() => setIndex(i)}
+            >
+              <span className="tab-name">{x.name}</span>
+              <span className="tab-role">{x.category}</span>
+            </button>
+          ))}
+        </div>
+
+        <div
           key={v.id}
-          id={v.id}
-          className="block venture"
-          data-tone={v.tone}
-          data-label={v.name}
-          data-note={v.role}
-          data-nav="ventures"
-          aria-labelledby={`${v.id}-name`}
+          id={`panel-${v.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${v.id}`}
+          className="venture-panel"
+          tabIndex={0}
         >
-          <div className={`venture-card card-${v.tone}`} data-reveal>
-            <p className="venture-meta">
-              <span>{v.category}</span>
-              <span>{v.role}</span>
-              <span>{v.since}</span>
-            </p>
-            <h3 id={`${v.id}-name`} className="venture-name">{v.name}</h3>
-            <p className="venture-tagline">{v.tagline}</p>
+          <div className="vp-main">
+            <p className="vp-role">{v.role}, {v.since.toLowerCase() === "present" ? "now" : v.since}</p>
+            <p className="vp-tagline">{v.tagline}</p>
           </div>
-          <div className="venture-detail" data-reveal>
-            <p className="venture-summary">{v.summary}</p>
-            <div>
-              <h4 className="venture-sub">What I drive</h4>
-              <ul className="venture-list">
-                {v.drives.map((d) => <li key={d}>{d}</li>)}
-              </ul>
-              {v.link && (
-                <a className="text-link" href={v.link} target="_blank" rel="noreferrer">
-                  Visit {v.name}
-                </a>
-              )}
-            </div>
+          <div className="vp-side">
+            <p className="vp-summary">{v.summary}</p>
+            <h3 className="vp-sub">What I drive</h3>
+            <ul className="vp-list">
+              {v.drives.map((d) => <li key={d}>{d}</li>)}
+            </ul>
+            {v.link && (
+              <a className="btn btn-ink" href={v.link} target="_blank" rel="noreferrer">Visit {v.name}</a>
+            )}
           </div>
-        </article>
-      ))}
+        </div>
+      </div>
     </section>
   );
 }

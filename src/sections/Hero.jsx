@@ -1,38 +1,64 @@
-import photo from "../assets/Shyam_portfolio.jpg";
-import { links, stats } from "../data/content";
+import { ventures, links } from "../data/content";
+
+const SPICES = ["turmeric", "chilli", "cumin", "rice", "wheat", "pulses"];
 
 export default function Hero() {
   return (
-    <section id="top" className="block hero" data-tone="red" data-label="Shyam Yadav" data-note="Founder and strategist" data-nav="top">
-      <h1 className="hero-title">
-        <span className="line"><span>I build companies</span></span>{" "}
-        <span className="line"><span>where strategy</span></span>{" "}
-        <span className="line"><span>meets data.</span></span>
-      </h1>
-      <p className="hero-lede load" style={{ "--d": "0.5s" }}>
-        I'm Shyam Yadav, founder of Yieldport and VyuhanAI, and co-founder and
-        Chief Strategist at Pi Pursuit. I trained as an engineer at NIT Calicut
-        and now spend my time deciding what to build, and why.
-      </p>
-      <div className="hero-actions load" style={{ "--d": "0.65s" }}>
-        <a href="#ventures" className="btn btn-ink">See my ventures</a>
-        <a href={links.resume} className="btn btn-line" target="_blank" rel="noreferrer">
-          Read my résumé
-        </a>
+    <section id="top" className="hero">
+      <div className="hero-stripes" aria-hidden="true">
+        {SPICES.map((s, i) => (
+          <span key={s} className={`stripe s-${s}`} style={{ "--i": i }} />
+        ))}
       </div>
 
-      <figure className="hero-photo">
-        <img src={photo} alt="Reading glasses resting on a laptop keyboard in front of code" width="1600" height="1067" />
-      </figure>
-
-      <dl className="figures">
-        {stats.map((s) => (
-          <div key={s.label}>
-            <dt>{s.label}</dt>
-            <dd>{s.prefix ?? ""}{s.value}{s.suffix}</dd>
+      <div className="wrap hero-grid">
+        <div className="hero-copy">
+          <h1 className="hero-name">
+            <span className="line"><span>Shyam</span></span>{" "}
+            <span className="line"><span>Yadav</span></span>
+          </h1>
+          <p className="hero-lede load" style={{ "--d": "0.6s" }}>
+            I build companies where strategy meets data. Engineer by training
+            at NIT Calicut, founder by choice.
+          </p>
+          <div className="hero-actions load" style={{ "--d": "0.75s" }}>
+            <a href="#ventures" className="btn btn-ink">See my ventures</a>
+            <a href={links.resume} className="btn btn-line" target="_blank" rel="noreferrer">
+              Read my résumé
+            </a>
           </div>
-        ))}
-      </dl>
+        </div>
+
+        <div className="board load" style={{ "--d": "0.9s" }}>
+          <div className="board-head">
+            <h2 className="board-title">Now building</h2>
+            <p className="board-sub">Three companies, run on one playbook</p>
+          </div>
+          <table className="board-table">
+            <thead>
+              <tr>
+                <th scope="col">Company</th>
+                <th scope="col">Sector</th>
+                <th scope="col">My role</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ventures.map((v) => (
+                <tr key={v.id}>
+                  <th scope="row">
+                    <a href={`#venture-${v.id}`} className="board-link">
+                      <i className={`dot dot-${v.tone}`} aria-hidden="true" />
+                      {v.name}
+                    </a>
+                  </th>
+                  <td>{v.category}</td>
+                  <td>{v.role}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
   );
 }

@@ -2,23 +2,38 @@ import { experience, achievements } from "../data/content";
 
 export default function Experience() {
   return (
-    <section id="experience" className="block experience" data-tone="wheat" data-label="Experience" data-note="From the lab to the founder's seat" data-nav="experience">
-      <div className="exp-grid">
-        <div>
+    <section id="experience" className="section experience">
+      <div className="wrap">
+        <div className="exp-head">
           <h2 className="h-section" data-reveal>From the research lab to the founder's seat.</h2>
-          <ol className="timeline">
-            {experience.map((e) => (
-              <li key={e.title} className={e.when === "Now" ? "is-now" : ""} data-reveal>
-                <p className="tl-when">{e.when}</p>
-                <h3 className="tl-title">{e.title}</h3>
-                <p className="tl-text">{e.text}</p>
-              </li>
-            ))}
-          </ol>
+          <p className="exp-intro" data-reveal>Most recent first.</p>
         </div>
 
-        <aside className="creds" aria-labelledby="creds-title" data-reveal>
-          <h3 id="creds-title">Certifications and results</h3>
+        <div className="ledger" data-reveal>
+          <table className="ledger-table">
+            <thead>
+              <tr>
+                <th scope="col">Role</th>
+                <th scope="col">What I did</th>
+                <th scope="col">When</th>
+              </tr>
+            </thead>
+            <tbody>
+              {experience.map((e) => (
+                <tr key={e.title}>
+                  <th scope="row">{e.title}</th>
+                  <td>{e.text}</td>
+                  <td>
+                    <span className={`status${e.when === "Now" ? " is-now" : ""}`}>{e.when}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="creds" data-reveal>
+          <h3 className="creds-title">Certifications and results</h3>
           <ul>
             {achievements.map((a) => (
               <li key={a.title}>
@@ -27,7 +42,7 @@ export default function Experience() {
               </li>
             ))}
           </ul>
-        </aside>
+        </div>
       </div>
     </section>
   );

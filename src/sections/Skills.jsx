@@ -2,8 +2,8 @@ import { skills } from "../data/content";
 
 export default function Skills() {
   return (
-    <section id="skills" className="block skills" data-tone="ink" data-label="Skills" data-note="What I bring to a team" data-nav="skills">
-      <div>
+    <section id="skills" className="section skills">
+      <div className="wrap">
         <h2 className="h-section" data-reveal>What I bring to a team.</h2>
         <div className="skills-grid">
           {skills.map((s) => (

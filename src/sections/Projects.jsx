@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { projects, projectFilters } from "../data/content";
 
+const CAT_TONE = { Forecasting: "turmeric", GenAI: "red", Analytics: "cumin", "Deep Learning": "wheat" };
+
 export default function Projects() {
   const [filter, setFilter] = useState("All");
   const [openId, setOpenId] = useState(projects[0].title);
   const shown = filter === "All" ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <section id="work" className="block work" data-tone="rice" data-label="Work" data-note="Things I've built" data-nav="work">
-      <div>
+    <section id="work" className="section work">
+      <div className="wrap">
         <div className="work-head">
           <h2 className="h-section" data-reveal>Things I've built.</h2>
           <p className="intro-text" data-reveal>
@@ -46,7 +48,7 @@ export default function Projects() {
                     onClick={() => setOpenId(open ? null : p.title)}
                   >
                     <span className="work-title">{p.title}</span>
-                    <span className="work-cat">{p.category}</span>
+                    <span className="work-cat"><i className={`dot dot-${CAT_TONE[p.category]}`} aria-hidden="true" />{p.category}</span>
                     <span className="work-plus" aria-hidden="true" />
                   </button>
                 </h3>
