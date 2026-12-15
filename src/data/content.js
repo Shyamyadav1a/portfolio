@@ -216,3 +216,11 @@ export const links = {
   github: "https://github.com/Shyamyadav1a",
   resume: "https://drive.google.com/file/d/1i1ARrrzXjt9zUAYne4xF9DDe6py_ECmT/view",
 };
+
+// "Now" section: what each venture is focused on this month. Update monthly.
+export const nowUpdated = "December 2026";
+export const now = [
+  { venture: "yieldport", focus: "Building a verified supplier network", detail: "Onboarding suppliers and checking who is on each side before deals start." },
+  { venture: "vyuhanai", focus: "AI and data strategy for clients", detail: "Finding where data and AI move the numbers, then designing the systems." },
+  { venture: "pipursuit", focus: "Growth and go-to-market strategy", detail: "Deciding where we compete and how we reach ambitious students." },
+];

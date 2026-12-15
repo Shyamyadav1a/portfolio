@@ -8,10 +8,13 @@ import Skills from "./sections/Skills";
 import Contact from "./sections/Contact";
 import Footer from "./components/Footer";
 import AskShyam from "./components/AskShyam";
-import { useRevealOnScroll } from "./hooks/motion";
+import { useRevealOnScroll, usePointerEffects } from "./hooks/motion";
+import CommandMenu from "./components/CommandMenu";
+import Now from "./sections/Now";
 
 export default function App() {
   useRevealOnScroll();
+  usePointerEffects();
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -23,10 +26,12 @@ export default function App() {
         <Experience />
         <Projects />
         <Skills />
+        <Now />
         <Contact />
       </main>
       <Footer />
       <AskShyam />
+      <CommandMenu />
     </>
   );
 }
