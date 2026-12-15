@@ -55,7 +55,8 @@ export default function AskShyam() {
       const data = await r.json();
       if (!r.ok || !data.answer) throw new Error(data.error || "failed");
       answer = data.answer;
-    } catch {
+    } catch (err) {
+      console.warn("Ask about Shyam: AI unavailable, using quick answers.", err?.message);
       answer = localAnswer(question);
       offline = true;
     }
