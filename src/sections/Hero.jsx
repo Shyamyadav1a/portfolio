@@ -1,6 +1,7 @@
 import {
   SiPython, SiTensorflow, SiScikitlearn, SiPandas, SiLangchain, SiFastapi, SiAmazonwebservices, SiDocker,
 } from "react-icons/si";
+import { TbSparkles } from "react-icons/tb";
 import { links, stats } from "../data/content";
 import ParticleField from "../components/ParticleField";
 import TypedText from "../components/TypedText";
@@ -48,6 +49,13 @@ export default function Hero() {
             <a href={links.resume} className="btn btn-ghost" target="_blank" rel="noreferrer">
               Read my résumé
             </a>
+            <button
+              type="button"
+              className="btn btn-ask"
+              onClick={() => window.dispatchEvent(new Event("ask-shyam:open"))}
+            >
+              <TbSparkles aria-hidden="true" /> Ask my AI
+            </button>
           </div>
           <dl className="hero-stats load" style={{ "--d": "0.85s" }}>
             {stats.map((s) => (

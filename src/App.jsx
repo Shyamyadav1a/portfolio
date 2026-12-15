@@ -7,6 +7,7 @@ import Projects from "./sections/Projects";
 import Skills from "./sections/Skills";
 import Contact from "./sections/Contact";
 import Footer from "./components/Footer";
+import AskShyam from "./components/AskShyam";
 import { useRevealOnScroll } from "./hooks/motion";
 
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <AskShyam />
     </>
   );
 }

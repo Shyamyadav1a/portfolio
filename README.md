@@ -14,3 +14,13 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+## "Ask about Shyam" AI chat
+
+The chat calls `api/ask.js`, a Vercel serverless function that sends the visitor's question to the Gemini API together with a profile built from `src/data/content.js`. The model is told to answer only from that profile.
+
+1. Create a key at Google AI Studio.
+2. In Vercel, go to Project → Settings → Environment Variables and add `GEMINI_API_KEY`. You can also set `GEMINI_MODEL` to pin a model. Without it, the function tries `gemini-3.8-flash` and then `gemini-flash-latest`.
+3. Redeploy.
+
+Without a key, or in local `npm run dev`, the chat still works. It falls back to quick answers from `src/data/localAnswer.js`.
