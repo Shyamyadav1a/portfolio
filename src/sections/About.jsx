@@ -1,4 +1,4 @@
-import { principles, stats } from "../data/content";
+import { principles } from "../data/content";
 
 export default function About() {
   return (
@@ -48,15 +48,6 @@ export default function About() {
             ))}
           </ul>
         </div>
-
-        <dl className="figures" data-reveal>
-          {stats.map((s) => (
-            <div key={s.label}>
-              <dt>{s.label}</dt>
-              <dd>{s.prefix ?? ""}{s.value}{s.suffix}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );
