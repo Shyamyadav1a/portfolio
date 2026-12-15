@@ -1,6 +1,7 @@
 import { skills } from "../data/content";
 import { TECH, BELT, BELT_LABEL } from "../data/techIcons";
 import { TechIcon } from "../components/TechIcon";
+import SplitHeading from "../components/SplitHeading";
 
 function Belt() {
   const items = BELT.filter((n) => TECH[n]);
@@ -27,7 +28,7 @@ export default function Skills() {
     <section id="skills" className="section skills">
       <div className="wrap">
         <div className="skills-head">
-          <h2 className="h-section" data-reveal>What I bring to a team.</h2>
+          <SplitHeading className="h-section" text="What I bring to a team." />
           <p className="intro-text" data-reveal>
             Half strategist, half engineer. I can set the direction and then
             build the first version myself.

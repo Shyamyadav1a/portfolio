@@ -17,6 +17,7 @@ export default function App() {
   usePointerEffects();
   return (
     <>
+      <div className="scroll-progress" aria-hidden="true" />
       <a className="skip-link" href="#main">Skip to content</a>
       <Navbar />
       <main id="main" tabIndex={-1}>
