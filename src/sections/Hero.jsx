@@ -80,9 +80,6 @@ export default function Hero() {
           </ul>
         </div>
       </div>
-      <div className="hero-strip" aria-hidden="true">
-        <span /><span /><span /><span /><span /><span />
-      </div>
     </section>
   );
 }
