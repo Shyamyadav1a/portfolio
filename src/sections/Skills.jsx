@@ -1,38 +1,60 @@
-export default function Skills() {
+import { skills } from "../data/content";
+import { TECH, BELT, BELT_LABEL } from "../data/techIcons";
+import { TechIcon } from "../components/TechIcon";
+
+function Belt() {
+  const items = BELT.filter((n) => TECH[n]);
   return (
-    <section id="skills">
-      <div className="container">
-        <h2>Skills</h2>
-
-        <div className="skills-block">
-          <Skill title="Data Science & Analytics">
-            EDA, Statistical Analysis, Hypothesis Testing,
-            Time Series, Feature Engineering, Predictive Analytics, Business Intelligence
-          </Skill>
-
-          <Skill title="AI & Deep Learning">
-            GenAI, LLMs, RAG Pipelines, AI Agents, Deep Learning, CNN, LSTM, Transformers, NLP, Semantic Search, Word Embeddings, LangChain, Prompt Engineering
-          </Skill>
-
-          <Skill title="Software Development">
-            Python, SQL, C/C++, JavaScript,
-            OOP, Data Structures & Algorithms, FastAPI, Backend Integration
-          </Skill>
-
-          <Skill title="Tools & Platforms">
-            Pandas, NumPy, Scikit-learn, TensorFlow, Power BI, Git, GitHub, VS Code, Jupyter, AWS, Docker, LangChain, LangGraph
-          </Skill>
-        </div>
+    <div className="belt" aria-hidden="true">
+      <div className="belt-track">
+        {[0, 1].map((copy) => (
+          <ul key={copy} className="belt-row">
+            {items.map((n) => (
+              <li key={n} className="belt-item">
+                <TechIcon name={n} />
+                <span>{BELT_LABEL[n] ?? n}</span>
+              </li>
+            ))}
+          </ul>
+        ))}
       </div>
-    </section>
+    </div>
   );
 }
 
-function Skill({ title, children }) {
+export default function Skills() {
   return (
-    <div className="card">
-      <h3>{title}</h3>
-      <p>{children}</p>
-    </div>
+    <section id="skills" className="section skills">
+      <div className="wrap">
+        <div className="skills-head">
+          <h2 className="h-section" data-reveal>What I bring to a team.</h2>
+          <p className="intro-text" data-reveal>
+            Half strategist, half engineer. I can set the direction and then
+            build the first version myself.
+          </p>
+        </div>
+      </div>
+
+      <Belt />
+
+      <div className="wrap">
+        <div className="skills-grid">
+          {skills.map((s) => (
+            <div key={s.verb} className="skill" data-reveal>
+              <p className="skill-verb">{s.verb}</p>
+              <h3 className="skill-title">{s.title}</h3>
+              <ul className="skill-items">
+                {s.items.map((i) => (
+                  <li key={i} className={TECH[i]?.logo ? "is-logo" : ""}>
+                    <TechIcon name={i} />
+                    {i}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

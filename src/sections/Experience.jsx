@@ -1,45 +1,65 @@
+import { experience, achievements, ventures } from "../data/content";
+
+const groups = [
+  { label: "Building now", rows: experience.filter((e) => e.when === "Now") },
+  { label: "Before that", rows: experience.filter((e) => e.when !== "Now") },
+];
+
+const toneFor = (title) => ventures.find((v) => title.includes(v.name))?.tone;
+
 export default function Experience() {
   return (
-    <section id="experience">
-      <div className="container">
+    <section id="experience" className="section experience">
+      <div className="wrap">
+        <div className="exp-head">
+          <h2 className="h-section" data-reveal>From the research lab to the founder's seat.</h2>
+          <p className="exp-intro" data-reveal>Three companies today, built on research and operations work at NIT Calicut.</p>
+        </div>
 
-        <h2>Experience & Achievements</h2>
+        <div className="ledger" data-reveal>
+          <table className="ledger-table">
+            <thead>
+              <tr>
+                <th scope="col">Role</th>
+                <th scope="col">What I did</th>
+              </tr>
+            </thead>
+            {groups.map((g) => (
+              <tbody key={g.label}>
+                <tr className="ledger-group">
+                  <th scope="colgroup" colSpan={2}>{g.label}</th>
+                </tr>
+                {g.rows.map((e) => (
+                  <tr key={e.title}>
+                    <th scope="row">
+                      <span className="ledger-role">
+                        {toneFor(e.title) && <i className={`dot dot-${toneFor(e.title)}`} aria-hidden="true" />}
+                        <span>
+                          {e.title}
+                          {e.when !== "Now" && <span className="ledger-where">{e.when}</span>}
+                        </span>
+                      </span>
+                    </th>
+                    <td>{e.text}</td>
+                  </tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
+        </div>
 
-        <div className="projects-grid">
-
-          {/* Experience Card */}
-          <div className="card">
-            <h3>Experience & Leadership</h3>
-
-            <div className="exp-item">
-              <strong>MLResearch Intern-NIT Calicut</strong>
-              <p>Developed hybrid CNN-RF models for sequence analysis, handling data preprocessing for 75K+ samples and optimizing hyperparameters to secure 85% validation accuracy.</p>
-            </div>
-
-            <div className="exp-item">
-              <strong>Placement Coordinator-Centre for Career Development, NIT Calicut</strong>
-              <p>Coordinated placement processes, recruiter communication, and data tracking for large-scale hiring drives.</p>
-            </div>
-
-            
-          </div>
-
-          {/* Achievements Card */}
-          <div className="card">
-            <h3>Achievements & Certifications</h3>
-
-            <ul className="achievements-list">
-              <li>Oracle Certified Generative AI Professional LLMs, RAG Architectures & Prompt Engineering</li>
-             
-              <li>HackerRank SQL Certification Complex Joins, Subqueries & Optimization</li>
-              <li>Power BI Data Analyst Certification Data Modeling, DAX & Business Dashboards</li>
-               <li>Top 5% in JEE Mains (National Level) Top percentile of 1M+ aspirants</li>
-            </ul>
-          </div>
-
+        <div className="creds" data-reveal>
+          <h3 className="creds-title">Certifications and results</h3>
+          <ul>
+            {achievements.map((a) => (
+              <li key={a.title}>
+                <strong>{a.title}</strong>
+                <span>{a.detail}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
   );
 }
-
