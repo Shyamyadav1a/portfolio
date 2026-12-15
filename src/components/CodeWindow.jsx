@@ -61,8 +61,8 @@ export default function CodeWindow() {
     const onMove = (e) => {
       const x = e.clientX / window.innerWidth - 0.5;
       const y = e.clientY / window.innerHeight - 0.5;
-      el.style.setProperty("--rx", `${8 - y * 10}deg`);
-      el.style.setProperty("--ry", `${-16 + x * 14}deg`);
+      el.style.setProperty("--rx", `${4 - y * 6}deg`);
+      el.style.setProperty("--ry", `${-7 + x * 10}deg`);
       el.style.setProperty("--px", x.toFixed(3));
       el.style.setProperty("--py", y.toFixed(3));
     };
