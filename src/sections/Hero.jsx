@@ -7,7 +7,7 @@ export default function Hero() {
     <section id="top" className="hero">
       <div className="hero-stripes" aria-hidden="true">
         {SPICES.map((s, i) => (
-          <span key={s} className={`stripe s-${s}`} style={{ "--i": i }} />
+          <span key={s} className={`stripe s-${s}`} style={{ "--i": i }}><b>{s[0].toUpperCase() + s.slice(1)}</b></span>
         ))}
       </div>
 

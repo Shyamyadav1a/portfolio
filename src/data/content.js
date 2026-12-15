@@ -67,6 +67,13 @@ export const stats = [
 export const manifesto =
   "The best companies are built where a clear strategy meets honest data. I start with the problem, not the technology. I make decisions with numbers, ship before it's perfect, and use AI where it actually earns its place.";
 
+export const principles = [
+  { tone: "turmeric", title: "Start with the problem", text: "Not the technology. The tool comes after I know what hurts and for whom." },
+  { tone: "red", title: "Decide with numbers", text: "Opinions are a starting point. Data settles the argument." },
+  { tone: "cumin", title: "Ship before it's perfect", text: "Real users teach more than another week of polishing." },
+  { tone: "wheat", title: "Use AI where it earns its place", text: "If a spreadsheet does the job, the spreadsheet wins." },
+];
+
 export const experience = [
   {
     when: "Now",
@@ -187,16 +194,19 @@ export const intents = [
     label: "Trade with Yieldport",
     text: "Sourcing, supplying or partnering on import–export.",
     subject: "Yieldport enquiry",
+    tone: "turmeric",
   },
   {
     label: "Work with VyuhanAI",
     text: "Strategy, data or AI work for your business.",
     subject: "VyuhanAI consulting enquiry",
+    tone: "red",
   },
   {
     label: "Partner with Pi Pursuit",
     text: "Schools, educators and edtech collaborations.",
     subject: "Pi Pursuit partnership",
+    tone: "cumin",
   },
 ];
 

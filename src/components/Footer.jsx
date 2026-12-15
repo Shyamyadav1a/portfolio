@@ -12,6 +12,7 @@ export default function Footer() {
           <li><a href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
           <li><a href={links.github} target="_blank" rel="noreferrer">GitHub</a></li>
           <li><a href={links.resume} target="_blank" rel="noreferrer">Résumé</a></li>
+          <li><a href="#top">Back to top</a></li>
         </ul>
         <p>© {new Date().getFullYear()} Shyam Yadav</p>
       </div>

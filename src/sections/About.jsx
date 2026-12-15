@@ -1,15 +1,19 @@
-import { manifesto, stats } from "../data/content";
+import { principles, stats } from "../data/content";
 
 export default function About() {
   return (
     <section id="about" className="section about">
       <div className="wrap">
-        <blockquote className="belief" data-reveal>
-          <p>{manifesto}</p>
-        </blockquote>
-
         <div className="about-grid">
-          <h2 className="h-section" data-reveal>An engineer who builds companies.</h2>
+          <div className="about-head">
+            <h2 className="h-section" data-reveal>An engineer who builds companies.</h2>
+            <dl className="profile" data-reveal>
+              <div><dt>Trained at</dt><dd>NIT Calicut</dd></div>
+              <div><dt>Building</dt><dd>Yieldport, VyuhanAI, Pi Pursuit</dd></div>
+              <div><dt>Works across</dt><dd>Trade, consulting, education</dd></div>
+              <div><dt>Toolkit</dt><dd>Strategy, ML, GenAI, analytics</dd></div>
+            </dl>
+          </div>
           <div className="about-body" data-reveal>
             <p className="about-lead">
               I started as an engineer who liked models. I stayed because I
@@ -28,6 +32,21 @@ export default function About() {
               shape how we grow and what we build for students.
             </p>
           </div>
+        </div>
+
+        <div className="principles">
+          <h3 className="principles-title" data-reveal>
+            The best companies are built where a clear strategy meets honest
+            data. Here's how I work.
+          </h3>
+          <ul className="principles-list">
+            {principles.map((p) => (
+              <li key={p.title} className={`principle pr-${p.tone}`} data-reveal>
+                <h4>{p.title}</h4>
+                <p>{p.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <dl className="figures" data-reveal>

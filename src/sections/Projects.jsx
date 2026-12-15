@@ -29,6 +29,7 @@ export default function Projects() {
               onClick={() => setFilter(f)}
             >
               {f}
+              <span className="chip-count">{f === "All" ? projects.length : projects.filter((p) => p.category === f).length}</span>
             </button>
           ))}
         </div>

@@ -1,4 +1,11 @@
-import { experience, achievements } from "../data/content";
+import { experience, achievements, ventures } from "../data/content";
+
+const groups = [
+  { label: "Building now", rows: experience.filter((e) => e.when === "Now") },
+  { label: "Before that", rows: experience.filter((e) => e.when !== "Now") },
+];
+
+const toneFor = (title) => ventures.find((v) => title.includes(v.name))?.tone;
 
 export default function Experience() {
   return (
@@ -6,7 +13,7 @@ export default function Experience() {
       <div className="wrap">
         <div className="exp-head">
           <h2 className="h-section" data-reveal>From the research lab to the founder's seat.</h2>
-          <p className="exp-intro" data-reveal>Most recent first.</p>
+          <p className="exp-intro" data-reveal>Three companies today, built on research and operations work at NIT Calicut.</p>
         </div>
 
         <div className="ledger" data-reveal>
@@ -15,20 +22,29 @@ export default function Experience() {
               <tr>
                 <th scope="col">Role</th>
                 <th scope="col">What I did</th>
-                <th scope="col">When</th>
               </tr>
             </thead>
-            <tbody>
-              {experience.map((e) => (
-                <tr key={e.title}>
-                  <th scope="row">{e.title}</th>
-                  <td>{e.text}</td>
-                  <td>
-                    <span className={`status${e.when === "Now" ? " is-now" : ""}`}>{e.when}</span>
-                  </td>
+            {groups.map((g) => (
+              <tbody key={g.label}>
+                <tr className="ledger-group">
+                  <th scope="colgroup" colSpan={2}>{g.label}</th>
                 </tr>
-              ))}
-            </tbody>
+                {g.rows.map((e) => (
+                  <tr key={e.title}>
+                    <th scope="row">
+                      <span className="ledger-role">
+                        {toneFor(e.title) && <i className={`dot dot-${toneFor(e.title)}`} aria-hidden="true" />}
+                        <span>
+                          {e.title}
+                          {e.when !== "Now" && <span className="ledger-where">{e.when}</span>}
+                        </span>
+                      </span>
+                    </th>
+                    <td>{e.text}</td>
+                  </tr>
+                ))}
+              </tbody>
+            ))}
           </table>
         </div>
 
