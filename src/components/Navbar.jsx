@@ -87,7 +87,7 @@ export default function Navbar() {
   return (
     <header className={`nav${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="nav-shell">
-        <a href="#top" className="brand" aria-label="Shyam Yadav, back to top" onClick={() => setOpen(false)}>
+        <a href="#top" className="brand" onClick={() => setOpen(false)}>
           <span className="monogram" aria-hidden="true">SY</span>
           <span className="brand-text">
             <span>Shyam Yadav</span>

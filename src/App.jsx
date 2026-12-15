@@ -11,6 +11,8 @@ import AskShyam from "./components/AskShyam";
 import { useRevealOnScroll, usePointerEffects } from "./hooks/motion";
 import CommandMenu from "./components/CommandMenu";
 import Now from "./sections/Now";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 export default function App() {
   useRevealOnScroll();
@@ -33,6 +35,8 @@ export default function App() {
       <Footer />
       <AskShyam />
       <CommandMenu />
+      <Analytics />
+      <SpeedInsights />
     </>
   );
 }
