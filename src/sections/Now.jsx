@@ -1,4 +1,5 @@
 import { ventures, now, nowUpdated } from "../data/content";
+import SplitHeading from "../components/SplitHeading";
 
 export default function Now() {
   return (
@@ -6,7 +7,7 @@ export default function Now() {
       <div className="wrap">
         <div className="now-head" data-reveal>
           <p className="now-badge"><span className="pulse" aria-hidden="true" /> Updated {nowUpdated}</p>
-          <h2 className="h-section">What I'm building this month.</h2>
+          <SplitHeading className="h-section" text="What I'm building this month." />
         </div>
         <ul className="now-grid">
           {now.map((n, i) => {

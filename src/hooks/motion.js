@@ -4,10 +4,17 @@ export const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Adds "is-visible" to every [data-reveal] element as it scrolls into view.
+// Adds "is-visible" to every [data-reveal] and [data-split] element as it
+// scrolls into view. Siblings that reveal together get a small stagger.
 export function useRevealOnScroll() {
   useEffect(() => {
-    const els = document.querySelectorAll("[data-reveal]");
+    const els = document.querySelectorAll("[data-reveal], [data-split]");
+    els.forEach((el) => {
+      if (!el.hasAttribute("data-reveal") || el.style.getPropertyValue("--stagger")) return;
+      const group = [...(el.parentElement?.children || [])].filter((c) => c.hasAttribute("data-reveal"));
+      const i = group.indexOf(el);
+      if (i > 0) el.style.setProperty("--stagger", `${Math.min(i, 6) * 90}ms`);
+    });
     if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
       els.forEach((el) => el.classList.add("is-visible"));
       return;

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { links, intents } from "../data/content";
+import SplitHeading from "../components/SplitHeading";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -17,7 +18,7 @@ export default function Contact() {
     <section id="contact" className="contact">
       <div className="wrap contact-grid">
         <div>
-          <h2 className="contact-title" data-reveal>Got a problem worth solving?</h2>
+          <SplitHeading className="contact-title" text="Got a problem worth solving?" />
           <p className="contact-sub" data-reveal>
             A trade deal, a strategy question or a partnership in education.
             I reply to every serious message.

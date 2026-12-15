@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FaGithub } from "react-icons/fa";
 import { projects, projectFilters } from "../data/content";
 import { TechIcon } from "../components/TechIcon";
+import SplitHeading from "../components/SplitHeading";
 
 const CAT_TONE = { Forecasting: "turmeric", GenAI: "red", Analytics: "cumin", "Deep Learning": "wheat" };
 
@@ -58,7 +59,7 @@ export default function Projects() {
     <section id="work" className="section work">
       <div className="wrap">
         <div className="work-head">
-          <h2 className="h-section" data-reveal>Things I've built.</h2>
+          <SplitHeading className="h-section" text="Things I've built." />
           <p className="intro-text" data-reveal>
             Forecasting, GenAI, analytics and deep learning. Each one taught me
             something I now use in my ventures.

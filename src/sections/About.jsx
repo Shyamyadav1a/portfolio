@@ -1,4 +1,5 @@
 import { principles } from "../data/content";
+import SplitHeading from "../components/SplitHeading";
 
 export default function About() {
   return (
@@ -6,7 +7,7 @@ export default function About() {
       <div className="wrap">
         <div className="about-grid">
           <div className="about-head">
-            <h2 className="h-section" data-reveal>An engineer who builds companies.</h2>
+            <SplitHeading className="h-section" text="An engineer who builds companies." />
             <dl className="profile" data-reveal>
               <div><dt>Trained at</dt><dd>NIT Calicut</dd></div>
               <div><dt>Building</dt><dd>Yieldport, VyuhanAI, Pi Pursuit</dd></div>

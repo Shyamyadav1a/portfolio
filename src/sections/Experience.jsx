@@ -1,4 +1,5 @@
 import { experience, achievements, ventures } from "../data/content";
+import SplitHeading from "../components/SplitHeading";
 
 const groups = [
   { label: "Building now", rows: experience.filter((e) => e.when === "Now") },
@@ -12,7 +13,7 @@ export default function Experience() {
     <section id="experience" className="section experience">
       <div className="wrap">
         <div className="exp-head">
-          <h2 className="h-section" data-reveal>From the research lab to the founder's seat.</h2>
+          <SplitHeading className="h-section" text="From the research lab to the founder's seat." />
           <p className="exp-intro" data-reveal>Three companies today, built on research and operations work at NIT Calicut.</p>
         </div>
 

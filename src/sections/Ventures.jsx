@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ventures } from "../data/content";
 import VentureMotif from "../components/VentureMotif";
+import SplitHeading from "../components/SplitHeading";
 
 export default function Ventures() {
   const [index, setIndex] = useState(0);
@@ -36,7 +37,7 @@ export default function Ventures() {
       {ventures.map((x) => <span key={x.id} id={`venture-${x.id}`} className="anchor" />)}
       <div className="wrap">
         <div className="ventures-head">
-          <h2 id="ventures-title" className="h-section">Three companies, one way of working.</h2>
+          <SplitHeading id="ventures-title" className="h-section" text="Three companies, one way of working." />
           <p className="ventures-intro">
             Trade, consulting and education look like different worlds. I run
             them the same way: find the real problem, pick a sharp strategy,
