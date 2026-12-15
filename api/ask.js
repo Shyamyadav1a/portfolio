@@ -30,20 +30,63 @@ Use ONLY the profile below. If the answer is not in it, say you don't know that 
 PROFILE
 ${profile()}`;
 
+async function callGemini(key, model, contents) {
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM }] },
+      contents,
+      // Newer Gemini models spend part of the output budget on thinking, so leave plenty of room.
+      generationConfig: { maxOutputTokens: 2048, temperature: 0.4 },
+    }),
+  });
+  let data = {};
+  try {
+    data = await r.json();
+  } catch {
+    /* non-JSON error body */
+  }
+  const parts = data?.candidates?.[0]?.content?.parts || [];
+  const answer = parts.filter((p) => !p.thought && typeof p.text === "string").map((p) => p.text).join("").trim();
+  return { status: r.status, ok: r.ok, answer, error: data?.error?.message, finish: data?.candidates?.[0]?.finishReason };
+}
+
 export default async function handler(req, res) {
+  res.setHeader("Cache-Control", "no-store");
+  const key = (process.env.GEMINI_API_KEY || "").trim();
+
+  // GET /api/ask is a health check you can open in the browser.
+  if (req.method === "GET") {
+    if (!key) return res.status(200).json({ ok: false, reason: "GEMINI_API_KEY is not set for this deployment" });
+    const out = [];
+    for (const model of MODELS) {
+      const t = await callGemini(key, model, [{ role: "user", parts: [{ text: "Reply with the word ready." }] }]).catch((e) => ({ error: String(e) }));
+      out.push({ model, status: t.status, ok: !!t.answer, error: t.error, finish: t.finish });
+      if (t.answer) return res.status(200).json({ ok: true, model, tried: out });
+    }
+    return res.status(200).json({ ok: false, reason: "No model answered", tried: out });
+  }
+
   if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
+    res.setHeader("Allow", "GET, POST");
     return res.status(405).json({ error: "Use POST" });
   }
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) return res.status(503).json({ error: "AI is not configured", fallback: true });
+  if (!key) return res.status(503).json({ error: "GEMINI_API_KEY is not set for this deployment", fallback: true });
 
-  const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
+  let body = req.body || {};
+  if (typeof body === "string") {
+    try {
+      body = JSON.parse(body || "{}");
+    } catch {
+      body = {};
+    }
+  }
   const question = String(body.question || "").trim().slice(0, 500);
   if (!question) return res.status(400).json({ error: "Ask a question" });
   const history = Array.isArray(body.history) ? body.history.slice(-6) : [];
-
   while (history.length && history[0]?.role !== "user") history.shift();
+
   const contents = [
     ...history
       .filter((m) => m && (m.role === "user" || m.role === "model") && typeof m.text === "string")
@@ -51,27 +94,18 @@ export default async function handler(req, res) {
     { role: "user", parts: [{ text: question }] },
   ];
 
+  let lastError = "AI request failed";
   for (const model of MODELS) {
     try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM }] },
-          contents,
-          generationConfig: { maxOutputTokens: 400, temperature: 0.4 },
-        }),
-      });
-      if (r.status === 404) continue; // model name not available, try the next one
-      const data = await r.json();
-      if (!r.ok) return res.status(502).json({ error: data?.error?.message || "AI request failed", fallback: true });
-      const answer = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join("").trim();
-      if (!answer) return res.status(502).json({ error: "Empty answer", fallback: true });
-      res.setHeader("Cache-Control", "no-store");
-      return res.status(200).json({ answer, model });
-    } catch {
-      return res.status(502).json({ error: "AI request failed", fallback: true });
+      const t = await callGemini(key, model, contents);
+      if (t.answer) return res.status(200).json({ answer: t.answer, model });
+      lastError = t.error || `Empty answer from ${model} (${t.finish || t.status})`;
+      // A bad key will fail the same way on every model, so stop early.
+      if (t.status === 400 && /api key/i.test(t.error || "")) break;
+      if (t.status === 401 || t.status === 403) break;
+    } catch (e) {
+      lastError = String(e);
     }
   }
-  return res.status(502).json({ error: "No Gemini model available", fallback: true });
+  return res.status(502).json({ error: lastError, fallback: true });
 }
