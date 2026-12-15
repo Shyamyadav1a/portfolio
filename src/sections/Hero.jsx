@@ -7,6 +7,7 @@ import ParticleField from "../components/ParticleField";
 import TypedText from "../components/TypedText";
 import CountUp from "../components/CountUp";
 import CodeWindow from "../components/CodeWindow";
+import TechOrbit from "../components/TechOrbit";
 
 const PHRASES = ["AI products", "machine learning models", "data pipelines", "companies"];
 
@@ -70,23 +71,7 @@ export default function Hero() {
 
         <div className="hero-visual load" style={{ "--d": "0.3s" }}>
           <CodeWindow />
-          <ul className="tech-orbit" aria-label="Tools I use">
-            {ICONS.map((item, i) => {
-              const { name, x, y, z } = item;
-              const Glyph = item.Icon;
-              return (
-              <li
-                key={name}
-                className="tech"
-                style={{ left: `${x}%`, top: `${y}%`, "--z": z, "--i": i, color: item.color }}
-                title={name}
-              >
-                <Glyph aria-hidden="true" />
-                <span className="sr-only">{name}</span>
-              </li>
-              );
-            })}
-          </ul>
+          <TechOrbit icons={ICONS} />
         </div>
       </div>
     </section>
