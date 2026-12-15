@@ -28,7 +28,7 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header className={`nav${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
+    <header className={`nav${scrolled ? " is-scrolled" : " on-dark"}${open ? " is-open" : ""}`}>
       <div className="wrap nav-inner">
         <a href="#top" className="brand" aria-label="Shyam Yadav, back to top">
           <span className="monogram" aria-hidden="true">SY</span>
