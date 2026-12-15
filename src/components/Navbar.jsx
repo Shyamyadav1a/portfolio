@@ -105,6 +105,15 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-actions">
+          <button
+            type="button"
+            className="nav-k"
+            onClick={() => window.dispatchEvent(new Event("command-menu:open"))}
+            aria-label="Open quick menu"
+          >
+            <span>Search</span>
+            <kbd>⌘K</kbd>
+          </button>
           <a className="nav-icon" href={links.github} target="_blank" rel="noreferrer" aria-label="GitHub">
             <FaGithub />
           </a>

@@ -27,3 +27,47 @@ export function useRevealOnScroll() {
     return () => io.disconnect();
   }, []);
 }
+
+// Cursor spotlight on cards and a gentle magnetic pull on primary buttons.
+// One delegated listener for the whole page; skipped for touch and reduced motion.
+const SPOT = ".card, .skill, .principle, .tab, .creds li, .contact-board, .vp-sheet, .now-card";
+const MAGNET = ".btn-glow, .nav-cta, .ask-fab, .btn-ink";
+
+export function usePointerEffects() {
+  useEffect(() => {
+    if (prefersReducedMotion() || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let magnet = null;
+    let frame = 0;
+    const onMove = (e) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const spot = e.target.closest?.(SPOT);
+        if (spot) {
+          const r = spot.getBoundingClientRect();
+          spot.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          spot.style.setProperty("--my", `${e.clientY - r.top}px`);
+        }
+        const m = e.target.closest?.(MAGNET);
+        if (magnet && magnet !== m) magnet.style.transform = "";
+        magnet = m;
+        if (m) {
+          const r = m.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+          const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+          m.style.transform = `translate(${dx * 8}px, ${dy * 6}px)`;
+        }
+      });
+    };
+    const onLeave = () => {
+      if (magnet) magnet.style.transform = "";
+      magnet = null;
+    };
+    document.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerleave", onLeave);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
+}

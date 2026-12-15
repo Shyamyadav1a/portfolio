@@ -5,6 +5,7 @@ import { TbSparkles } from "react-icons/tb";
 import { links, stats } from "../data/content";
 import ParticleField from "../components/ParticleField";
 import TypedText from "../components/TypedText";
+import CountUp from "../components/CountUp";
 import CodeWindow from "../components/CodeWindow";
 
 const PHRASES = ["AI products", "machine learning models", "data pipelines", "companies"];
@@ -61,7 +62,7 @@ export default function Hero() {
             {stats.map((s) => (
               <div key={s.label}>
                 <dt>{s.label}</dt>
-                <dd>{s.prefix}{s.value}{s.suffix}</dd>
+                <dd>{s.prefix}<CountUp to={s.value} />{s.suffix}</dd>
               </div>
             ))}
           </dl>
