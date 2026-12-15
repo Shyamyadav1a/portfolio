@@ -57,7 +57,8 @@
   --shadow-lg: 0 28px 60px -30px rgba(20, 33, 61, 0.35);
   --shadow-dark: 0 28px 60px -24px rgba(0, 0, 0, 0.55);
   --focus: 0 0 0 3px var(--teal-tint), 0 0 0 5px var(--teal);
-  --section-y: clamp(88px, 10vw, 144px);
+  --section-y: clamp(64px, 7vw, 104px);
+  --card-pad: clamp(18px, 1.8vw, 24px);
 
   --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -66,7 +67,7 @@
   --t-base: 1.0625rem;
   --t-md: 1.3125rem;
   --t-lg: clamp(1.5rem, 1.1rem + 1.2vw, 1.875rem);
-  --t-xl: clamp(2.25rem, 1.4rem + 3vw, 3.75rem);
+  --t-xl: clamp(2rem, 1.3rem + 2.2vw, 3rem);
 
   --wrap: 1312px;
   --gutter: clamp(20px, 4vw, 64px);
@@ -178,7 +179,7 @@ main:focus {
 }
 
 .section {
-  padding-block: clamp(96px, 12vw, 168px);
+  padding-block: var(--section-y);
 }
 
 /* ---------- buttons ---------- */
@@ -972,7 +973,7 @@ body.menu-open {
   --rule: var(--border-strong);
   --bg: var(--canvas);
   position: relative;
-  padding-block: clamp(96px, 11vw, 160px);
+  padding-block: var(--section-y);
   background: var(--bg);
   color: var(--fg);
   transition: background-color 0.6s var(--ease), color 0.6s var(--ease);
@@ -1009,7 +1010,7 @@ body.menu-open {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  margin-top: clamp(48px, 5vw, 72px);
+  margin-top: clamp(32px, 3.5vw, 48px);
 }
 
 .tab {
@@ -1018,8 +1019,8 @@ body.menu-open {
   grid-template-columns: 1fr auto;
   align-items: end;
   gap: 4px 16px;
-  min-height: 112px;
-  padding: 20px 22px;
+  min-height: 88px;
+  padding: 16px 18px;
   border: 1.5px solid var(--rule);
   border-radius: var(--r-lg);
   background: var(--surface);
@@ -1111,9 +1112,9 @@ body.menu-open {
 
 .vp-tagline {
   margin-top: 24px;
-  font-size: clamp(2.25rem, 1rem + 2.8vw, 4rem);
+  font-size: clamp(1.875rem, 1rem + 2vw, 3rem);
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.05;
   letter-spacing: -0.045em;
   text-wrap: balance;
   max-width: 14ch;
@@ -1121,9 +1122,9 @@ body.menu-open {
 
 .motif {
   width: 100%;
-  max-width: 520px;
+  max-width: 380px;
   margin-top: auto;
-  padding-top: 40px;
+  padding-top: 24px;
   overflow: visible;
   fill: none;
   stroke: var(--navy);
@@ -1167,7 +1168,7 @@ body.menu-open {
 }
 
 .vp-sheet {
-  padding: clamp(28px, 3vw, 44px);
+  padding: var(--card-pad);
   border-radius: var(--r-xl);
   background: var(--paper);
   color: var(--ink);
@@ -1255,7 +1256,8 @@ body.menu-open {
 /* ---------- about ---------- */
 
 .about {
-  background: var(--canvas);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
 }
 
 .about-grid {
@@ -1305,7 +1307,7 @@ body.menu-open {
 }
 
 .principles {
-  margin-top: clamp(88px, 10vw, 144px);
+  margin-top: clamp(56px, 6vw, 88px);
 }
 
 .principles-title {
@@ -1327,8 +1329,8 @@ body.menu-open {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  min-height: 240px;
-  padding: 28px 24px;
+  min-height: 0;
+  padding: var(--card-pad);
   border-radius: var(--r-xl);
   transition: transform 0.35s var(--ease);
 }
@@ -1338,8 +1340,8 @@ body.menu-open {
 }
 
 .principle h4 {
-  margin-top: auto;
-  font-size: var(--t-lg);
+  margin-top: 0;
+  font-size: 1.25rem;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -1483,7 +1485,7 @@ body.menu-open {
   display: grid;
   align-content: start;
   gap: 6px;
-  padding: 24px;
+  padding: var(--card-pad);
   border-radius: var(--r-lg);
   border: 1px solid var(--charcoal-line);
 }
@@ -1677,7 +1679,8 @@ body.menu-open {
 /* ---------- skills ---------- */
 
 .skills {
-  background: var(--canvas);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
 }
 
 .skills-grid {
@@ -1688,7 +1691,7 @@ body.menu-open {
 }
 
 .skill {
-  padding: 28px 24px 24px;
+  padding: var(--card-pad);
   border-radius: var(--r-lg);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1706,8 +1709,8 @@ body.menu-open {
 .skill-verb { background: var(--teal-tint); color: var(--teal-strong); }
 
 .skill-title {
-  margin-top: 20px;
-  font-size: var(--t-lg);
+  margin-top: 14px;
+  font-size: 1.25rem;
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.03em;
@@ -1788,8 +1791,8 @@ body.menu-open {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  height: 64px;
-  padding: 0 24px 0 20px;
+  height: 52px;
+  padding: 0 18px 0 14px;
   border-radius: var(--r-lg);
   background: var(--paper);
   font-weight: 700;
@@ -1799,7 +1802,7 @@ body.menu-open {
 }
 
 .belt-item .ti {
-  font-size: 28px;
+  font-size: 22px;
 }
 
 @keyframes belt {
@@ -1809,7 +1812,7 @@ body.menu-open {
 /* ---------- contact ---------- */
 
 .contact {
-  padding-block: clamp(104px, 12vw, 176px) clamp(80px, 9vw, 128px);
+  padding-block: var(--section-y);
   background: var(--charcoal);
   color: var(--on-dark);
 }
@@ -1822,7 +1825,7 @@ body.menu-open {
 }
 
 .contact-title {
-  font-size: clamp(3rem, 1rem + 5.4vw, 7rem);
+  font-size: clamp(2.5rem, 1rem + 3.6vw, 4.5rem);
   font-weight: 800;
   line-height: 0.92;
   letter-spacing: -0.06em;
@@ -1899,7 +1902,7 @@ body.menu-open {
   justify-self: stretch;
   width: auto;
   margin: 0;
-  padding: clamp(24px, 3vw, 36px);
+  padding: var(--card-pad);
   border: 1px solid var(--charcoal-line);
   border-radius: var(--r-xl);
   background: var(--charcoal-raised);
@@ -1919,7 +1922,7 @@ body.menu-open {
   align-items: center;
   gap: 16px;
   margin-inline: -12px;
-  padding: 18px 12px;
+  padding: 14px 12px;
   border-top: 1px solid var(--charcoal-line);
   border-radius: var(--r-md);
   text-decoration: none;
@@ -2429,7 +2432,7 @@ tbody:first-of-type .ledger-group th {
 }
 
 .card:first-child {
-  grid-column: span 2;
+  grid-column: auto;
 }
 
 .card:hover {
@@ -2440,13 +2443,13 @@ tbody:first-of-type .ledger-group th {
 
 .card-visual {
   position: relative;
-  height: 180px;
-  padding: 20px 24px;
+  height: 120px;
+  padding: 14px 18px;
   overflow: hidden;
 }
 
 .card:first-child .card-visual {
-  height: 220px;
+  height: 120px;
 }
 
 .card-visual {
@@ -2513,19 +2516,21 @@ tbody:first-of-type .ledger-group th {
 .card-body {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   flex: 1;
-  padding: 24px;
+  padding: var(--card-pad);
 }
 
 .card-title {
-  font-size: var(--t-lg);
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.03em;
 }
 
 .card-desc {
+  font-size: 0.9375rem;
+  line-height: 1.55;
   color: var(--navy);
 }
 
@@ -2730,4 +2735,21 @@ tbody:first-of-type .ledger-group th {
   .code-term {
     right: 12px;
   }
+}
+
+/* cards that sit on white sections use the canvas tone so they stay distinct */
+.about .principle,
+.skills .skill {
+  background: var(--canvas);
+  box-shadow: none;
+}
+
+.skills .belt-item {
+  background: var(--canvas);
+}
+
+.card-visual .pv {
+  height: calc(100% - 24px);
+  width: auto;
+  max-width: 72%;
 }
