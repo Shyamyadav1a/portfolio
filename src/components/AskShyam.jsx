@@ -70,6 +70,7 @@ export default function AskShyam() {
         type="button"
         className={`ask-fab${open ? " is-hidden" : ""}`}
         onClick={() => setOpen(true)}
+        aria-label="Ask about Shyam"
         aria-haspopup="dialog"
         aria-expanded={open}
       >

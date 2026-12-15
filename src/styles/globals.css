@@ -60,7 +60,7 @@
   --section-y: clamp(64px, 7vw, 104px);
   --card-pad: clamp(18px, 1.8vw, 24px);
 
-  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* type scale, ratio ~1.25 at body, opening up for display */
   --t-sm: 0.875rem;
