@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FaGithub } from "react-icons/fa";
 import { projects, projectFilters } from "../data/content";
+import { TechIcon } from "../components/TechIcon";
 
 const CAT_TONE = { Forecasting: "turmeric", GenAI: "red", Analytics: "cumin", "Deep Learning": "wheat" };
 
@@ -91,7 +92,7 @@ export default function Projects() {
                 <p className="card-desc">{p.desc}</p>
                 <p className="card-impact"><strong>Why it matters.</strong> {p.impact}</p>
                 <ul className="tags">
-                  {p.tech.map((t) => <li key={t}>{t}</li>)}
+                  {p.tech.map((t) => <li key={t}><TechIcon name={t} />{t}</li>)}
                 </ul>
                 <a className="card-link" href={p.link} target="_blank" rel="noreferrer">
                   <FaGithub aria-hidden="true" /> View the code

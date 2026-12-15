@@ -1427,7 +1427,7 @@ main:focus {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
-  margin-top: 56px;
+  margin-top: 40px;
 }
 
 .skill {
@@ -1465,11 +1465,88 @@ main:focus {
 }
 
 .skill li {
-  padding: 4px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 9px;
   border-radius: 999px;
   border: 1px solid var(--line);
   font-size: var(--t-sm);
   color: var(--graphite);
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s var(--ease);
+}
+
+.skill li .ti {
+  flex: none;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.skill li.is-logo {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.skill li:hover {
+  border-color: var(--ink);
+  background: var(--snow);
+  transform: translateY(-1px);
+}
+
+.tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tags .ti {
+  font-size: 15px;
+}
+
+/* logo belt */
+
+.belt {
+  margin-top: 56px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.belt-track {
+  display: flex;
+  width: max-content;
+  animation: belt 45s linear infinite;
+}
+
+.belt:hover .belt-track {
+  animation-play-state: paused;
+}
+
+.belt-row {
+  display: flex;
+  gap: 12px;
+  padding-right: 12px;
+}
+
+.belt-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  padding: 0 24px 0 20px;
+  border-radius: 18px;
+  background: var(--paper);
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.belt-item .ti {
+  font-size: 28px;
+}
+
+@keyframes belt {
+  to { transform: translateX(-50%); }
 }
 
 /* ---------- contact ---------- */
@@ -2367,5 +2444,25 @@ tbody:first-of-type .ledger-group th {
   [data-reveal] {
     opacity: 1;
     transform: none;
+  }
+
+  .belt-track {
+    width: auto;
+    animation: none;
+  }
+
+  .belt-row + .belt-row {
+    display: none;
+  }
+
+  .belt-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: var(--gutter);
+  }
+
+  .belt {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }

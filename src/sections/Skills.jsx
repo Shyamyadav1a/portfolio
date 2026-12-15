@@ -1,4 +1,26 @@
 import { skills } from "../data/content";
+import { TECH, BELT, BELT_LABEL } from "../data/techIcons";
+import { TechIcon } from "../components/TechIcon";
+
+function Belt() {
+  const items = BELT.filter((n) => TECH[n]);
+  return (
+    <div className="belt" aria-hidden="true">
+      <div className="belt-track">
+        {[0, 1].map((copy) => (
+          <ul key={copy} className="belt-row">
+            {items.map((n) => (
+              <li key={n} className="belt-item">
+                <TechIcon name={n} />
+                <span>{BELT_LABEL[n] ?? n}</span>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function Skills() {
   return (
@@ -11,13 +33,23 @@ export default function Skills() {
             build the first version myself.
           </p>
         </div>
+      </div>
+
+      <Belt />
+
+      <div className="wrap">
         <div className="skills-grid">
           {skills.map((s) => (
             <div key={s.verb} className="skill" data-reveal>
               <p className="skill-verb">{s.verb}</p>
               <h3 className="skill-title">{s.title}</h3>
-              <ul>
-                {s.items.map((i) => <li key={i}>{i}</li>)}
+              <ul className="skill-items">
+                {s.items.map((i) => (
+                  <li key={i} className={TECH[i]?.logo ? "is-logo" : ""}>
+                    <TechIcon name={i} />
+                    {i}
+                  </li>
+                ))}
               </ul>
             </div>
           ))}
