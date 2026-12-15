@@ -3,7 +3,28 @@
 // grounded only in the site's own content. Set GEMINI_API_KEY in Vercel.
 import { ventures, stats, principles, experience, achievements, projects, skills, links } from "../src/data/content.js";
 
-const MODELS = [process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-flash-latest"].filter(Boolean);
+// Tried in order. When Google is overloaded (503/429) we retry once, then fall
+// through to the next model; the lite models usually still have capacity.
+const MODELS = [
+  ...new Set(
+    [
+      process.env.GEMINI_MODEL,
+      "gemini-3.8-flash",
+      "gemini-flash-latest",
+      "gemini-flash-lite-latest",
+      "gemini-2.5-flash",
+      "gemini-2.5-flash-lite",
+    ].filter(Boolean),
+  ),
+];
+const RETRYABLE = new Set([429, 500, 502, 503, 504]);
+const PER_CALL_MS = 9000;
+const BUDGET_MS = 25000;
+
+// Lets Vercel run the function long enough to work through the fallbacks.
+export const config = { maxDuration: 30 };
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function profile() {
   return [
@@ -31,8 +52,21 @@ PROFILE
 ${profile()}`;
 
 async function callGemini(key, model, contents) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), PER_CALL_MS);
+  try {
+    return await callGeminiOnce(key, model, contents, ctrl.signal);
+  } catch (e) {
+    return { status: 0, ok: false, answer: "", error: e?.name === "AbortError" ? "Timed out" : String(e) };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function callGeminiOnce(key, model, contents, signal) {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: "POST",
+    signal,
     headers: { "Content-Type": "application/json", "x-goog-api-key": key },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: SYSTEM }] },
@@ -52,6 +86,28 @@ async function callGemini(key, model, contents) {
   return { status: r.status, ok: r.ok, answer, error: data?.error?.message, finish: data?.candidates?.[0]?.finishReason };
 }
 
+const isAuthError = (t) => t.status === 401 || t.status === 403 || (t.status === 400 && /api key/i.test(t.error || ""));
+
+// Works through MODELS with one retry per model on overload. Returns the first
+// answer, plus a log of every attempt for the health check.
+async function ask(key, contents) {
+  const started = Date.now();
+  const tried = [];
+  for (const model of MODELS) {
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      if (Date.now() - started > BUDGET_MS) return { tried, error: "Ran out of time trying models" };
+      const t = await callGemini(key, model, contents);
+      tried.push({ model, attempt, status: t.status, ok: !!t.answer, error: t.error, finish: t.finish });
+      if (t.answer) return { answer: t.answer, model, tried };
+      if (isAuthError(t)) return { tried, error: t.error || "API key rejected" };
+      if (!RETRYABLE.has(t.status) || attempt === 2) break;
+      await sleep(400 + Math.random() * 400);
+    }
+  }
+  const last = tried[tried.length - 1];
+  return { tried, error: last?.error || "AI request failed" };
+}
+
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   const key = (process.env.GEMINI_API_KEY || "").trim();
@@ -59,13 +115,9 @@ export default async function handler(req, res) {
   // GET /api/ask is a health check you can open in the browser.
   if (req.method === "GET") {
     if (!key) return res.status(200).json({ ok: false, reason: "GEMINI_API_KEY is not set for this deployment" });
-    const out = [];
-    for (const model of MODELS) {
-      const t = await callGemini(key, model, [{ role: "user", parts: [{ text: "Reply with the word ready." }] }]).catch((e) => ({ error: String(e) }));
-      out.push({ model, status: t.status, ok: !!t.answer, error: t.error, finish: t.finish });
-      if (t.answer) return res.status(200).json({ ok: true, model, tried: out });
-    }
-    return res.status(200).json({ ok: false, reason: "No model answered", tried: out });
+    const r = await ask(key, [{ role: "user", parts: [{ text: "Reply with the word ready." }] }]);
+    if (r.answer) return res.status(200).json({ ok: true, model: r.model, tried: r.tried });
+    return res.status(200).json({ ok: false, reason: "No model answered", error: r.error, tried: r.tried });
   }
 
   if (req.method !== "POST") {
@@ -94,18 +146,7 @@ export default async function handler(req, res) {
     { role: "user", parts: [{ text: question }] },
   ];
 
-  let lastError = "AI request failed";
-  for (const model of MODELS) {
-    try {
-      const t = await callGemini(key, model, contents);
-      if (t.answer) return res.status(200).json({ answer: t.answer, model });
-      lastError = t.error || `Empty answer from ${model} (${t.finish || t.status})`;
-      // A bad key will fail the same way on every model, so stop early.
-      if (t.status === 400 && /api key/i.test(t.error || "")) break;
-      if (t.status === 401 || t.status === 403) break;
-    } catch (e) {
-      lastError = String(e);
-    }
-  }
-  return res.status(502).json({ error: lastError, fallback: true });
+  const r = await ask(key, contents);
+  if (r.answer) return res.status(200).json({ answer: r.answer, model: r.model });
+  return res.status(502).json({ error: r.error, fallback: true });
 }
