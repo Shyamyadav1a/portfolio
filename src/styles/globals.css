@@ -3431,25 +3431,7 @@ tbody:first-of-type .ledger-group th {
   transform: none;
 }
 
-/* Thin teal bar that fills as you scroll the page. */
-.scroll-progress {
-  display: none;
-}
-
-@supports (animation-timeline: scroll()) {
-  .scroll-progress {
-    display: block;
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 200;
-    height: 3px;
-    background: linear-gradient(90deg, var(--teal), var(--teal-on-dark));
-    transform-origin: 0 50%;
-    animation: progress-fill linear both;
-    animation-timeline: scroll(root);
-    pointer-events: none;
-  }
-
+@supports (animation-timeline: view()) {
   /* Each section opens out from a rounded, inset panel as it arrives,
      so moving down the page feels like turning to the next page. */
   main > section:not(.hero) {
@@ -3464,11 +3446,6 @@ tbody:first-of-type .ledger-group th {
     animation-timeline: view();
     animation-range: exit 0% exit 90%;
   }
-}
-
-@keyframes progress-fill {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
 }
 
 @keyframes section-open {
@@ -3487,13 +3464,8 @@ tbody:first-of-type .ledger-group th {
   }
 
   main > section:not(.hero),
-  .hero-grid,
-  .scroll-progress {
+  .hero-grid {
     animation: none !important;
-  }
-
-  .scroll-progress {
-    display: none;
   }
 }
 
@@ -3559,4 +3531,10 @@ tbody:first-of-type .ledger-group th {
   .code-window::after {
     display: none;
   }
+}
+
+/* the phone menu covers the page, so hide the floating chat button behind it */
+body.menu-open .ask-fab {
+  opacity: 0;
+  pointer-events: none;
 }
